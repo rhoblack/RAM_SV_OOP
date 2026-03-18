@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Day 1 학습 경로 시각화 다이어그램 -->
+<!-- 파일: figures/part1/chapter01_fig2.svg -->
+<!-- 크기: 800x400 -->
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg"
+     font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+
+  <!-- 배경 -->
+  <rect width="800" height="400" fill="#f8f9fa" rx="8"/>
+
+  <!-- 제목 -->
+  <text x="400" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a2e">
+    Day 1 학습 경로 (4시간)
+  </text>
+
+  <!-- 타임라인 베이스 라인 -->
+  <line x1="60" y1="180" x2="740" y2="180" stroke="#ccc" stroke-width="3"/>
+
+  <!-- 시간 눈금 -->
+  <line x1="60" y1="175" x2="60" y2="185" stroke="#999" stroke-width="2"/>
+  <text x="60" y="200" text-anchor="middle" font-size="11" fill="#666">0h</text>
+
+  <line x1="230" y1="175" x2="230" y2="185" stroke="#999" stroke-width="2"/>
+  <text x="230" y="200" text-anchor="middle" font-size="11" fill="#666">1h</text>
+
+  <line x1="400" y1="175" x2="400" y2="185" stroke="#999" stroke-width="2"/>
+  <text x="400" y="200" text-anchor="middle" font-size="11" fill="#666">2h</text>
+
+  <line x1="655" y1="175" x2="655" y2="185" stroke="#999" stroke-width="2"/>
+  <text x="655" y="200" text-anchor="middle" font-size="11" fill="#666">3.5h</text>
+
+  <line x1="740" y1="175" x2="740" y2="185" stroke="#999" stroke-width="2"/>
+  <text x="740" y="200" text-anchor="middle" font-size="11" fill="#666">4h</text>
+
+  <!-- ===== 1-1절 블록 ===== -->
+  <rect x="62" y="80" width="166" height="90" rx="8"
+        fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <!-- 시간 바 -->
+  <rect x="62" y="155" width="166" height="14" rx="4" fill="#1565c0" opacity="0.7"/>
+  <text x="145" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#0d47a1">1-1절</text>
+  <text x="145" y="116" text-anchor="middle" font-size="11" fill="#333">절차형의</text>
+  <text x="145" y="130" text-anchor="middle" font-size="11" fill="#333">확장 필요성</text>
+  <text x="145" y="144" text-anchor="middle" font-size="10" fill="#1565c0">1시간</text>
+  <!-- 아이콘 라벨 -->
+  <text x="145" y="216" text-anchor="middle" font-size="10" fill="#1565c0">기초 testbench 실습</text>
+
+  <!-- 연결 화살표 -->
+  <defs>
+    <marker id="arrowGray" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#999"/>
+    </marker>
+  </defs>
+  <line x1="228" y1="180" x2="248" y2="180" stroke="#999" stroke-width="2"
+        marker-end="url(#arrowGray)"/>
+
+  <!-- ===== 1-2절 블록 ===== -->
+  <rect x="250" y="80" width="148" height="90" rx="8"
+        fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <rect x="250" y="155" width="148" height="14" rx="4" fill="#2e7d32" opacity="0.7"/>
+  <text x="324" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b5e20">1-2절</text>
+  <text x="324" y="116" text-anchor="middle" font-size="11" fill="#333">OOP 핵심 개념</text>
+  <text x="324" y="130" text-anchor="middle" font-size="11" fill="#333">(클래스·캡슐화)</text>
+  <text x="324" y="144" text-anchor="middle" font-size="10" fill="#2e7d32">1시간</text>
+  <text x="324" y="216" text-anchor="middle" font-size="10" fill="#2e7d32">Transaction 클래스 작성</text>
+
+  <!-- 연결 화살표 -->
+  <line x1="398" y1="180" x2="418" y2="180" stroke="#999" stroke-width="2"
+        marker-end="url(#arrowGray)"/>
+
+  <!-- ===== 1-3절 블록 ===== -->
+  <rect x="420" y="65" width="233" height="105" rx="8"
+        fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+  <rect x="420" y="155" width="233" height="14" rx="4" fill="#e65100" opacity="0.7"/>
+  <text x="536" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#bf360c">1-3절</text>
+  <text x="536" y="101" text-anchor="middle" font-size="11" fill="#333">OOP 검증 아키텍처</text>
+  <text x="536" y="115" text-anchor="middle" font-size="11" fill="#333">Driver/Monitor/Scoreboard</text>
+  <text x="536" y="129" text-anchor="middle" font-size="11" fill="#333">상속 + 다형성 도입</text>
+  <text x="536" y="143" text-anchor="middle" font-size="10" fill="#e65100">1.5시간</text>
+  <text x="536" y="216" text-anchor="middle" font-size="10" fill="#e65100">컴포넌트 분리 실습</text>
+
+  <!-- 연결 화살표 -->
+  <line x1="653" y1="180" x2="673" y2="180" stroke="#999" stroke-width="2"
+        marker-end="url(#arrowGray)"/>
+
+  <!-- ===== 1-4절 블록 ===== -->
+  <rect x="675" y="95" width="63" height="75" rx="8"
+        fill="#fce4ec" stroke="#880e4f" stroke-width="2"/>
+  <rect x="675" y="155" width="63" height="14" rx="4" fill="#880e4f" opacity="0.7"/>
+  <text x="706" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#560027">1-4절</text>
+  <text x="706" y="126" text-anchor="middle" font-size="10" fill="#333">정리</text>
+  <text x="706" y="139" text-anchor="middle" font-size="10" fill="#333">Day 2 예고</text>
+  <text x="706" y="216" text-anchor="middle" font-size="10" fill="#880e4f">0.5시간</text>
+
+  <!-- ===== 아래: 핵심 takeaway ===== -->
+  <rect x="60" y="240" width="680" height="130" rx="10" fill="white" stroke="#ddd" stroke-width="1.5"/>
+  <text x="400" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Day 1 핵심 메시지</text>
+
+  <!-- 3열 구성 -->
+  <!-- 열1 -->
+  <rect x="80" y="275" width="190" height="80" rx="6" fill="#e3f2fd" stroke="#90caf9" stroke-width="1"/>
+  <text x="175" y="294" text-anchor="middle" font-size="12" font-weight="bold" fill="#1565c0">왜 OOP인가?</text>
+  <text x="175" y="311" text-anchor="middle" font-size="11" fill="#555">절차형 코드는</text>
+  <text x="175" y="325" text-anchor="middle" font-size="11" fill="#555">테스트 추가 시</text>
+  <text x="175" y="339" text-anchor="middle" font-size="11" fill="#555">기하급수적으로 복잡</text>
+
+  <!-- 열2 -->
+  <rect x="305" y="275" width="190" height="80" rx="6" fill="#e8f5e9" stroke="#a5d6a7" stroke-width="1"/>
+  <text x="400" y="294" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d32">핵심 3개념</text>
+  <text x="400" y="311" text-anchor="middle" font-size="11" fill="#555">클래스 / 객체</text>
+  <text x="400" y="325" text-anchor="middle" font-size="11" fill="#555">캡슐화 / 상속</text>
+  <text x="400" y="339" text-anchor="middle" font-size="11" fill="#555">다형성</text>
+
+  <!-- 열3 -->
+  <rect x="530" y="275" width="190" height="80" rx="6" fill="#fff3e0" stroke="#ffcc80" stroke-width="1"/>
+  <text x="625" y="294" text-anchor="middle" font-size="12" font-weight="bold" fill="#e65100">내일 할 일</text>
+  <text x="625" y="311" text-anchor="middle" font-size="11" fill="#555">Driver 클래스 완성</text>
+  <text x="625" y="325" text-anchor="middle" font-size="11" fill="#555">Monitor 구현</text>
+  <text x="625" y="339" text-anchor="middle" font-size="11" fill="#555">Scoreboard 연결</text>
+
+</svg>

@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chapter 1 — OOP 왜 필요한가? | SystemVerilog OOP 3일 특강</title>
+  <style>
+    /* ==================== 기본 레이아웃 ==================== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #222;
+      background: #f5f6fa;
+    }
+    .page-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px 60px 80px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    }
+
+    /* ==================== 챕터 헤더 ==================== */
+    .chapter-header {
+      border-left: 6px solid #3a86ff;
+      padding: 20px 24px;
+      background: linear-gradient(135deg, #f0f4ff 0%, #e8f4fd 100%);
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 40px;
+    }
+    .chapter-header .part-label {
+      font-size: 12px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .chapter-header h1 {
+      font-size: 26px;
+      color: #1a1a2e;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .chapter-header .subtitle {
+      font-size: 14px;
+      color: #555;
+      margin-top: 8px;
+    }
+    .chapter-header .meta {
+      margin-top: 14px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .meta-badge {
+      background: white;
+      border: 1px solid #c8d8ff;
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      color: #3a86ff;
+    }
+
+    /* ==================== 절(Section) 제목 ==================== */
+    .section {
+      margin-top: 56px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a2e;
+      border-bottom: 2px solid #3a86ff;
+      padding-bottom: 8px;
+      margin-bottom: 24px;
+    }
+    .section-title .section-num {
+      color: #3a86ff;
+      margin-right: 8px;
+    }
+    h3 {
+      font-size: 17px;
+      color: #2d3748;
+      margin: 28px 0 12px;
+      font-weight: 600;
+    }
+
+    /* ==================== 학습 목표 박스 ==================== */
+    .learning-objectives {
+      background: #f0f4ff;
+      border-left: 4px solid #3a86ff;
+      border-radius: 0 8px 8px 0;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+    }
+    .learning-objectives .lo-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #3a86ff;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .learning-objectives ul {
+      list-style: none;
+      padding: 0;
+    }
+    .learning-objectives ul li {
+      padding: 3px 0;
+      font-size: 14px;
+      color: #333;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .learning-objectives ul li::before {
+      content: "▶";
+      color: #3a86ff;
+      font-size: 10px;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* ==================== 본문 텍스트 ==================== */
+    p {
+      margin-bottom: 16px;
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: #333;
+    }
+
+    /* ==================== Aside 박스 5종 ==================== */
+    aside {
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin: 24px 0;
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+    aside .aside-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 💡 팁 */
+    aside.tip {
+      background: #fffde7;
+      border-left: 4px solid #f9a825;
+    }
+    aside.tip .aside-title { color: #f57f17; }
+
+    /* ❓ FAQ */
+    aside.faq {
+      background: #e8f5e9;
+      border-left: 4px solid #43a047;
+    }
+    aside.faq .aside-title { color: #2e7d32; }
+
+    /* 🎯 면접 */
+    aside.interview {
+      background: #e3f2fd;
+      border-left: 4px solid #1976d2;
+    }
+    aside.interview .aside-title { color: #0d47a1; }
+
+    /* 📌 강사팁 */
+    aside.instructor {
+      background: #fce4ec;
+      border-left: 4px solid #e91e63;
+    }
+    aside.instructor .aside-title { color: #880e4f; }
+
+    /* 🔍 자체점검 */
+    aside.self-check {
+      background: #f3e5f5;
+      border-left: 4px solid #8e24aa;
+    }
+    aside.self-check .aside-title { color: #6a1b9a; }
+    aside.self-check ol {
+      padding-left: 20px;
+    }
+    aside.self-check ol li {
+      margin-bottom: 6px;
+    }
+    aside.self-check .answer-toggle {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #777;
+      font-style: italic;
+    }
+
+    /* ==================== 코드 블록 ==================== */
+    .code-block {
+      margin: 20px 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #dde2ee;
+    }
+    .code-block .code-header {
+      background: #1a1a2e;
+      color: #abb2bf;
+      font-size: 12px;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .code-block .code-filename {
+      color: #e6c07b;
+      font-family: 'Consolas', 'Courier New', monospace;
+    }
+    .code-block .code-compat {
+      font-size: 11px;
+      color: #888;
+    }
+    .code-block pre {
+      background: #282c34;
+      color: #abb2bf;
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 0;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+    /* SystemVerilog 문법 하이라이트 */
+    .sv-keyword  { color: #c678dd; font-weight: bold; }
+    .sv-type     { color: #e5c07b; }
+    .sv-string   { color: #98c379; }
+    .sv-comment  { color: #7f8c8d; font-style: italic; }
+    .sv-number   { color: #d19a66; }
+    .sv-macro    { color: #56b6c2; }
+    .sv-system   { color: #61afef; }
+
+    /* ==================== SVG 다이어그램 ==================== */
+    .figure {
+      margin: 28px 0;
+      text-align: center;
+    }
+    .figure img, .figure object {
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+    }
+    .figure figcaption {
+      font-size: 13px;
+      color: #666;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* ==================== 비교 테이블 ==================== */
+    table.comparison {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+    table.comparison th {
+      background: #3a86ff;
+      color: white;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    table.comparison td {
+      padding: 9px 14px;
+      border-bottom: 1px solid #eee;
+    }
+    table.comparison tr:nth-child(even) td {
+      background: #f8f9ff;
+    }
+    table.comparison .bad  { color: #c0392b; }
+    table.comparison .good { color: #27ae60; }
+
+    /* ==================== 강조 텍스트 ==================== */
+    .highlight {
+      background: linear-gradient(120deg, #ffeaa7 0%, #ffeaa7 100%);
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+    strong { color: #1a1a2e; }
+
+    /* ==================== 용어 정의 ==================== */
+    .term-box {
+      background: #f8f9ff;
+      border: 1px solid #c8d8ff;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      font-size: 14.5px;
+    }
+    .term-box .term {
+      font-weight: 700;
+      color: #3a86ff;
+    }
+
+    /* ==================== 다음 섹션 예고 배너 ==================== */
+    .next-section-banner {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 10px;
+      padding: 20px 28px;
+      margin-top: 40px;
+    }
+    .next-section-banner .banner-title {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 4px;
+    }
+    .next-section-banner .banner-content {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    /* ==================== 반응형 ==================== */
+    @media (max-width: 640px) {
+      .page-wrapper { padding: 24px 20px 60px; }
+      .section-title { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- ============================================================
+       챕터 헤더
+       ============================================================ -->
+  <header class="chapter-header">
+    <div class="part-label">Part 1 · Day 1</div>
+    <h1>Chapter 1 — OOP 왜 필요한가?</h1>
+    <div class="subtitle">RAM 검증의 복잡성 속에서 객체지향 설계의 필요성을 스스로 발견한다</div>
+    <div class="meta">
+      <span class="meta-badge">총 4시간</span>
+      <span class="meta-badge">이론 30% + 실습 70%</span>
+      <span class="meta-badge">코드 예제 4개</span>
+      <span class="meta-badge">Vivado / Questa / VCS 호환</span>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       1-1절: 검증의 복잡성과 확장 필요성
+       ============================================================ -->
+  <section class="section" id="section-1-1">
+    <h2 class="section-title"><span class="section-num">1-1</span>검증의 복잡성과 확장 필요성</h2>
+
+    <div class="learning-objectives">
+      <div class="lo-title">학습 목표</div>
+      <ul>
+        <li><strong>설명한다(Explain)</strong> — 절차형 testbench가 테스트 수 증가 시 어떤 구조적 한계를 드러내는지 설명할 수 있다.</li>
+        <li><strong>식별한다(Identify)</strong> — 주어진 코드에서 코드 중복, 재사용 불가, 유지보수 어려움을 지적할 수 있다.</li>
+        <li><strong>연결한다(Connect)</strong> — 절차형 경험을 OOP 학습의 출발점으로 연결할 수 있다.</li>
+      </ul>
+    </div>
+
+    <h3>1-1-1. 우리가 검증해야 할 것: RAM</h3>
+    <p>
+      이 교재의 전체 주인공은 <strong>RAM(Random Access Memory)</strong>입니다.
+      RAM은 디지털 설계에서 가장 보편적인 저장 소자 중 하나로,
+      "주소(address)를 주면 그 위치의 데이터를 읽거나 쓸 수 있다"는 단순한 명세를 가집니다.
+      그런데 이 단순한 소자를 제대로 검증하려면 어떤 테스트가 필요할까요?
+    </p>
+    <p>
+      처음에는 쉬워 보입니다. 주소 0에 0xAB를 쓰고, 다시 읽어서 0xAB가 나오면 통과.
+      그러나 실제 검증 요구사항은 이렇습니다:
+    </p>
+    <ul style="margin: 0 0 16px 24px; font-size: 15px; line-height: 2;">
+      <li>모든 주소(0x00 ~ 0xFF)에 쓰기/읽기 정상 동작</li>
+      <li>경계값 주소(0x00, 0xFF)의 특이 케이스</li>
+      <li>연속 쓰기 후 순서 보장 여부</li>
+      <li>같은 주소에 반복 덮어쓰기</li>
+      <li>랜덤 순서 접근 패턴</li>
+      <li>전원 후 메모리 초기값 확인</li>
+      <li>다양한 데이터 패턴 (0x00, 0xFF, 0x55, 0xAA, 랜덤)</li>
+    </ul>
+    <p>
+      이 7가지만 해도 수십 개의 테스트 케이스가 필요합니다.
+      그리고 현업에서는 이보다 훨씬 복잡한 조건들이 추가됩니다.
+    </p>
+
+    <h3>1-1-2. 일회용 시험지의 문제</h3>
+    <p>
+      절차형 testbench를 비유하자면 <strong>"일회용 시험지"</strong>입니다.
+      매번 새로운 테스트가 필요할 때마다, 처음부터 새 시험지를 작성해야 합니다.
+      아래의 절차형 testbench 코드를 보겠습니다.
+    </p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename">code_examples/part1/chapter01_example1.sv (발췌)</span>
+        <span class="code-compat">Vivado / Questa / VCS</span>
+      </div>
+      <pre><span class="sv-comment">// 절차형 testbench: 모든 테스트가 하나의 initial 블록에 순서대로 나열됨</span>
+<span class="sv-keyword">initial begin</span>
+    <span class="sv-comment">// -------- 테스트 1: 단일 쓰기/읽기 --------</span>
+    @(<span class="sv-keyword">posedge</span> clk);
+    we    = <span class="sv-number">1</span>;
+    addr  = <span class="sv-number">8'h05</span>;
+    wdata = <span class="sv-number">8'hAB</span>;
+    @(<span class="sv-keyword">posedge</span> clk);
+
+    we   = <span class="sv-number">0</span>;
+    addr = <span class="sv-number">8'h05</span>;
+    @(<span class="sv-keyword">posedge</span> clk);
+    @(<span class="sv-keyword">negedge</span> clk);
+
+    <span class="sv-keyword">if</span> (rdata === <span class="sv-number">8'hAB</span>)
+        <span class="sv-system">$display</span>(<span class="sv-string">"PASS"</span>);
+    <span class="sv-keyword">else</span>
+        <span class="sv-system">$display</span>(<span class="sv-string">"FAIL"</span>);
+
+    <span class="sv-comment">// -------- 테스트 2: 다른 주소 --------</span>
+    @(<span class="sv-keyword">posedge</span> clk);         <span class="sv-comment">// 같은 코드 패턴을 복사!</span>
+    we    = <span class="sv-number">1</span>;
+    addr  = <span class="sv-number">8'h10</span>;
+    wdata = <span class="sv-number">8'h55</span>;
+    ...                     <span class="sv-comment">// 계속 반복...</span>
+<span class="sv-keyword">end</span></pre>
+    </div>
+
+    <p>
+      이 코드의 구조적 문제는 테스트가 하나씩 늘어날 때 드러납니다.
+      테스트 3개면 30줄, 10개면 100줄, 100개면 <strong>1000줄이 넘는 단일 파일</strong>이 됩니다.
+      코드를 보는 순간 "어디서부터 손을 대야 하지?"라는 막막함이 찾아옵니다.
+    </p>
+
+    <table class="comparison">
+      <thead>
+        <tr>
+          <th>문제점</th>
+          <th>절차형 코드에서의 모습</th>
+          <th>발생하는 실제 어려움</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>코드 중복</strong></td>
+          <td class="bad">쓰기-읽기 패턴 반복 복사</td>
+          <td>버그 수정 시 모든 복사본을 찾아서 고쳐야 함</td>
+        </tr>
+        <tr>
+          <td><strong>재사용 불가</strong></td>
+          <td class="bad">다른 RAM 크기에 처음부터 재작성</td>
+          <td>16비트 RAM 검증 시 전체 코드를 다시 작성</td>
+        </tr>
+        <tr>
+          <td><strong>유지보수 어려움</strong></td>
+          <td class="bad">로직이 하나의 initial에 집중</td>
+          <td>"어느 테스트가 실패했는가?" 추적이 어려움</td>
+        </tr>
+        <tr>
+          <td><strong>확장 한계</strong></td>
+          <td class="bad">랜덤 테스트 100개 추가 → 수작업</td>
+          <td>팀 협업 시 같은 파일에서 충돌 발생</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <aside class="tip">
+      <div class="aside-title">💡 팁 — 절차형이 나쁜 것이 아닙니다</div>
+      절차형 코드를 작성해본 경험이 있다면, 그것은 OOP를 배우는 가장 좋은 출발점입니다.
+      "아, 저 부분이 불편했지!"라는 구체적인 기억이 OOP의 이점을 체감하는 연료가 됩니다.
+      절차형 경험이 없는 분들도 걱정하지 마세요 — 예제 코드를 통해 충분히 그 불편함을 경험할 것입니다.
+    </aside>
+
+    <h3>1-1-3. 실습: 절차형 testbench 실행해보기</h3>
+    <p>
+      아래 실습을 통해 절차형 코드가 어떻게 동작하는지 직접 확인하고,
+      코드의 어떤 부분이 반복되는지 눈으로 찾아보세요.
+    </p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename">실습 — chapter01_example1.sv 전체 실행</span>
+        <span class="code-compat">터미널 명령</span>
+      </div>
+      <pre><span class="sv-comment"># Questa / ModelSim</span>
+vlog code_examples/part1/chapter01_example1.sv
+vsim -c tb_ram_procedural -do "run -all; quit"
+
+<span class="sv-comment"># VCS</span>
+vcs -sverilog code_examples/part1/chapter01_example1.sv -top tb_ram_procedural
+./simv
+
+<span class="sv-comment"># 예상 출력:</span>
+<span class="sv-comment"># === RAM 절차형 검증 시작 ===</span>
+<span class="sv-comment"># PASS: addr=0x05, expected=0xab, got=0xab</span>
+<span class="sv-comment"># PASS: addr=0x10, expected=0x55, got=0x55</span>
+<span class="sv-comment"># PASS: addr=0xFF, expected=0xff, got=0xff</span>
+<span class="sv-comment"># === 테스트 완료: 3 PASS / 0 FAIL ===</span></pre>
+    </div>
+
+    <aside class="self-check">
+      <div class="aside-title">🔍 자체점검 — 1-1절</div>
+      <ol>
+        <li>
+          <code>chapter01_example1.sv</code>에서 "쓰기 후 읽기" 패턴은 몇 번 반복되나요?
+          그 패턴을 함수로 만들면 코드를 몇 줄 줄일 수 있을까요?
+        </li>
+        <li>
+          새로운 테스트(예: 주소 0x80에 0xCC 쓰기/읽기)를 추가하려면 코드 어디에, 몇 줄을 추가해야 하나요?
+          이것이 불편하게 느껴진다면, 1-2절에서 그 해결책을 만날 준비가 된 것입니다.
+        </li>
+      </ol>
+      <div class="answer-toggle">(힌트: 패턴은 3번 반복됩니다. 12줄 → 2줄로 줄일 수 있습니다.)</div>
+    </aside>
+  </section>
+
+  <!-- ============================================================
+       1-2절: OOP 핵심 개념
+       ============================================================ -->
+  <section class="section" id="section-1-2">
+    <h2 class="section-title"><span class="section-num">1-2</span>OOP 핵심 개념: 클래스, 객체, 캡슐화</h2>
+
+    <div class="learning-objectives">
+      <div class="lo-title">학습 목표</div>
+      <ul>
+        <li><strong>정의한다(Define)</strong> — 클래스, 객체, 캡슐화, 핸들의 개념을 자신의 말로 정의할 수 있다.</li>
+        <li><strong>작성한다(Write)</strong> — SystemVerilog로 간단한 Transaction 클래스를 작성하고 객체를 생성할 수 있다.</li>
+        <li><strong>구분한다(Distinguish)</strong> — 클래스(설계도)와 객체(실체) 사이의 차이를 구분할 수 있다.</li>
+      </ul>
+    </div>
+
+    <aside class="interview">
+      <div class="aside-title">🎯 생각해보기 (약 1분)</div>
+      방금 살펴본 절차형 코드가 복잡해졌을 때, 어떤 부분이 가장 불편했나요?<br/>
+      <strong>어떤 코드를 <span class="highlight">재사용</span>하고 싶었나요?</strong>
+      쓰기-읽기 패턴? 신호 설정 코드? 검증 비교 로직?<br/>
+      <strong>어떤 부분을 <span class="highlight">자동화</span>하면 좋을까요?</strong>
+      랜덤 주소 생성? 예상값 계산? 결과 집계?<br/><br/>
+      이 질문에 대한 답이 곧 OOP가 하는 일입니다. 1-2절을 읽으면서 확인해보세요.
+    </aside>
+
+    <h3>1-2-1. 클래스와 객체: 설계도와 제품</h3>
+    <p>
+      OOP(Object-Oriented Programming, 객체지향 프로그래밍)의 핵심은
+      "데이터와 그 데이터를 처리하는 함수를 하나의 단위로 묶는다"는 개념입니다.
+      그 단위를 <strong>클래스(class)</strong>라고 부릅니다.
+    </p>
+
+    <div class="term-box">
+      <span class="term">클래스(class)</span> — 데이터(프로퍼티)와 동작(메서드)을 하나로 묶은 <strong>설계도</strong>.
+      실체(메모리 할당)가 아닌 틀(template)입니다.
+    </div>
+    <div class="term-box">
+      <span class="term">객체(object)</span> — 클래스라는 설계도를 바탕으로 <strong>실제로 만들어진 실체</strong>.
+      <code>new()</code>를 호출할 때 메모리가 할당됩니다.
+    </div>
+    <div class="term-box">
+      <span class="term">핸들(handle)</span> — 객체를 가리키는 <strong>참조 변수</strong>.
+      C/C++의 포인터와 비슷하지만 자동 관리됩니다.
+      클래스 타입 변수를 선언했을 때 핸들이 만들어지며, <code>new()</code> 전까지는 <code>null</code>입니다.
+    </div>
+
+    <p>
+      자판기를 예로 들겠습니다.
+      "자판기 설계도"가 클래스라면, 실제로 건물 로비에 설치된 자판기 한 대 한 대가 객체입니다.
+      같은 설계도로 만들어졌지만, 각 자판기는 자신만의 재고(데이터)를 가지고 있습니다.
+    </p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename">클래스 선언 기본 문법</span>
+        <span class="code-compat">SystemVerilog</span>
+      </div>
+      <pre><span class="sv-comment">// 클래스 정의: 설계도 작성</span>
+<span class="sv-keyword">class</span> <span class="sv-type">Transaction</span>;
+    <span class="sv-comment">// 프로퍼티(Property): 이 클래스가 기억하는 데이터</span>
+    <span class="sv-keyword">local</span> <span class="sv-type">logic</span> [7:0] addr;       <span class="sv-comment">// 접근 주소</span>
+    <span class="sv-keyword">local</span> <span class="sv-type">logic</span> [7:0] data;       <span class="sv-comment">// 데이터</span>
+    <span class="sv-keyword">local</span> <span class="sv-type">logic</span>       is_write;   <span class="sv-comment">// 쓰기 여부</span>
+
+    <span class="sv-comment">// 생성자(Constructor): new() 호출 시 자동 실행</span>
+    <span class="sv-keyword">function new</span>(<span class="sv-type">logic</span> [7:0] a=0, <span class="sv-type">logic</span> [7:0] d=0, <span class="sv-type">logic</span> w=0);
+        <span class="sv-keyword">this</span>.addr     = a;   <span class="sv-comment">// this = 현재 객체</span>
+        <span class="sv-keyword">this</span>.data     = d;
+        <span class="sv-keyword">this</span>.is_write = w;
+    <span class="sv-keyword">endfunction</span>
+
+    <span class="sv-comment">// 메서드(Method): 클래스가 할 수 있는 동작</span>
+    <span class="sv-keyword">function void</span> print();
+        <span class="sv-system">$display</span>(<span class="sv-string">"addr=0x%02h data=0x%02h write=%0b"</span>, addr, data, is_write);
+    <span class="sv-keyword">endfunction</span>
+<span class="sv-keyword">endclass</span>
+
+<span class="sv-comment">// 객체 생성 및 사용</span>
+<span class="sv-type">Transaction</span> txn;           <span class="sv-comment">// 핸들 선언 (아직 null)</span>
+txn = <span class="sv-keyword">new</span>(<span class="sv-number">8'h05</span>, <span class="sv-number">8'hAB</span>, <span class="sv-number">1</span>);  <span class="sv-comment">// 객체 생성 (메모리 할당)</span>
+txn.print();               <span class="sv-comment">// 출력: addr=0x05 data=0xab write=1</span></pre>
+    </div>
+
+    <h3>1-2-2. 캡슐화: 자판기 내부 회로</h3>
+    <p>
+      <strong>캡슐화(Encapsulation)</strong>는 "내부 구현을 숨기고 필요한 인터페이스만 노출한다"는 원칙입니다.
+      자판기에서 우리는 버튼만 누르면 됩니다.
+      내부의 모터, 가격 계산 회로, 재고 추적 시스템 — 이것들은 모두 숨겨져 있습니다.
+      만약 내부 회로를 누구나 직접 건드릴 수 있다면 자판기는 금세 고장날 것입니다.
+    </p>
+
+    <div class="term-box">
+      <span class="term">캡슐화(encapsulation)</span> — 프로퍼티를 <code>local</code> 또는 <code>protected</code>로 선언하여
+      외부에서 직접 접근을 막고, 메서드를 통해서만 접근하도록 하는 설계 원칙.
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename">캡슐화 실습 — chapter01_example2.sv (발췌)</span>
+        <span class="code-compat">Vivado / Questa / VCS</span>
+      </div>
+      <pre><span class="sv-comment">// 올바른 접근: 메서드(set_write)를 통한 접근</span>
+write_txn = <span class="sv-keyword">new</span>();
+write_txn.set_write(<span class="sv-number">8'h0A</span>, <span class="sv-number">8'hBB</span>);   <span class="sv-comment">// OK: 메서드 사용</span>
+<span class="sv-system">$display</span>(<span class="sv-string">"addr=0x%02h"</span>, write_txn.get_addr());   <span class="sv-comment">// OK: getter 사용</span>
+
+<span class="sv-comment">// 잘못된 접근: 직접 접근 시도</span>
+<span class="sv-comment">// write_txn.addr = 8'hFF;   // 컴파일 에러! 'addr' is local</span>
+<span class="sv-comment">// 이것이 캡슐화의 힘: 내부 구현이 바뀌어도 외부 코드는 영향을 받지 않음</span></pre>
+    </div>
+
+    <h3>1-2-3. 생성자(Constructor)와 new()</h3>
+    <p>
+      <strong>생성자(constructor)</strong>는 <code>new()</code>로 객체를 만들 때 자동으로 호출되는 특별한 함수입니다.
+      초기값 설정이나 리소스 할당 등 객체 탄생 시 반드시 해야 할 작업을 여기에 작성합니다.
+      <code>function new()</code>로 정의하며, <strong>반환 타입을 명시하지 않는 것</strong>이 일반 함수와의 차이입니다.
+    </p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename">생성자 사용 패턴</span>
+        <span class="code-compat">SystemVerilog</span>
+      </div>
+      <pre><span class="sv-comment">// 패턴 1: 기본값으로 생성</span>
+<span class="sv-type">Transaction</span> t1 = <span class="sv-keyword">new</span>();             <span class="sv-comment">// addr=0, data=0, is_write=0</span>
+
+<span class="sv-comment">// 패턴 2: 인수로 즉시 초기화</span>
+<span class="sv-type">Transaction</span> t2 = <span class="sv-keyword">new</span>(<span class="sv-number">8'h10</span>, <span class="sv-number">8'hFF</span>, <span class="sv-number">1</span>);  <span class="sv-comment">// 주소 0x10에 0xFF 쓰기</span>
+
+<span class="sv-comment">// 패턴 3: 선언 후 나중에 생성 (null 체크 주의)</span>
+<span class="sv-type">Transaction</span> t3;                   <span class="sv-comment">// 아직 null — 사용 시 에러!</span>
+t3 = <span class="sv-keyword">new</span>();                        <span class="sv-comment">// 이제 사용 가능</span></pre>
+    </div>
+
+    <aside class="faq">
+      <div class="aside-title">❓ FAQ — OOP가 처음이라 헷갈립니다</div>
+      <strong>Q: 클래스와 module의 차이가 무엇인가요?</strong><br/>
+      A: module은 하드웨어 회로를 기술합니다 — 합성(synthesis) 대상이며, 클락과 신호 수준에서 동작합니다.
+      class는 검증(verification) 소프트웨어입니다 — 시뮬레이션 전용이며, 합성되지 않습니다.
+      class는 더 유연하고 동적입니다 (런타임에 객체를 만들고 삭제할 수 있습니다).<br/><br/>
+      <strong>Q: null 핸들에 접근하면 어떻게 되나요?</strong><br/>
+      A: 시뮬레이션이 런타임 에러로 중단됩니다. <code>if (txn != null)</code>로 확인하는 습관을 들이세요.
+      OOP를 처음 배울 때 혼란스러운 것은 정상입니다 — 한 챕터가 끝날 때마다 명확해질 것입니다.
+    </aside>
+
+    <aside class="instructor">
+      <div class="aside-title">📌 강사팁 — 1-2절 라이브 코딩 가이드</div>
+      Transaction 클래스를 <strong>한 줄씩 라이브 코딩</strong>하세요 — 완성된 코드를 보여주는 것보다
+      효과적입니다. 아래 4단계로 진행하고, 각 단계 후 학생에게 실행 결과를 직접 확인시키세요:
+      <ol style="margin-top: 10px; padding-left: 20px; line-height: 2;">
+        <li><strong>빈 class 선언만</strong> → 컴파일 확인 (<code>class Transaction; endclass</code>)</li>
+        <li><strong>addr, data 프로퍼티 추가</strong> → 컴파일 확인</li>
+        <li><strong>new() 생성자 + 객체 생성</strong> → <code>Transaction t = new();</code> 실행 확인</li>
+        <li><strong>print() 메서드 추가</strong> → <code>t.print();</code> 출력 최종 확인</li>
+      </ol>
+      완료 기준: 수강생이 <code>Transaction txn = new(8'h05, 8'hAB, 1);</code>을 직접 타이핑하고
+      <code>txn.print()</code>로 값이 출력되면 성공입니다.
+      캡슐화까지 이해했으면 충분합니다. 상속은 내일(Day 2) 다시 다룹니다.
+    </aside>
+
+    <h3>1-2-4. 실습: Transaction 클래스 직접 작성</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename">code_examples/part1/chapter01_example2.sv — 전체 실행</span>
+        <span class="code-compat">Questa / VCS / Vivado</span>
+      </div>
+      <pre><span class="sv-comment"># Questa</span>
+vlog code_examples/part1/chapter01_example2.sv
+vsim -c tb_transaction_class -do "run -all; quit"
+
+<span class="sv-comment"># 예상 출력:</span>
+<span class="sv-comment"># === Transaction 클래스 실습 ===</span>
+<span class="sv-comment"># [Transaction] READ  addr=0x00</span>
+<span class="sv-comment"># [Transaction] WRITE addr=0x0a data=0xbb</span>
+<span class="sv-comment"># [Transaction] READ  addr=0x0a</span>
+<span class="sv-comment"># PASS: 쓴 값(0xbb)과 읽은 값(0xbb) 일치!</span></pre>
+    </div>
+
+    <aside class="self-check">
+      <div class="aside-title">🔍 자체점검 — 1-2절</div>
+      <ol>
+        <li>
+          클래스에서 <code>local</code> 키워드를 제거하면 어떻게 될까요?
+          외부에서 <code>txn.addr = 8'hFF;</code>처럼 직접 접근이 가능해집니다.
+          이것이 왜 캡슐화 원칙을 위반하는지 설명해보세요.
+        </li>
+        <li>
+          <code>Transaction t;</code>를 선언한 직후 <code>t.print();</code>를 호출하면 무슨 일이 일어날까요?
+          시뮬레이터가 어떤 에러를 출력하나요? (직접 테스트해보세요)
+        </li>
+        <li>
+          <code>write_txn = new(8'h20, 8'hCD, 1);</code>를 추가하고,
+          DUT에 쓰고 읽은 뒤 Scoreboard 없이 간단히 <code>if (rdata === write_txn.get_data())</code>로
+          검증해보세요.
+        </li>
+      </ol>
+    </aside>
+  </section>
+
+  <!-- ============================================================
+       1-3절: RAM 검증에서 OOP의 이점
+       ============================================================ -->
+  <section class="section" id="section-1-3">
+    <h2 class="section-title"><span class="section-num">1-3</span>RAM 검증에서 OOP의 이점</h2>
+
+    <div class="learning-objectives">
+      <div class="lo-title">학습 목표</div>
+      <ul>
+        <li><strong>구분한다(Distinguish)</strong> — Driver, Monitor, Scoreboard 각 컴포넌트의 역할과 책임을 구분할 수 있다.</li>
+        <li><strong>분석한다(Analyze)</strong> — OOP 검증 아키텍처 다이어그램을 보고 데이터 흐름을 설명할 수 있다.</li>
+        <li><strong>연결한다(Connect)</strong> — 절차형 코드의 어떤 부분이 어느 컴포넌트로 분리되는지 연결할 수 있다.</li>
+      </ul>
+    </div>
+
+    <h3>1-3-1. 상속과 다형성: OOP의 확장 도구</h3>
+    <p>
+      1-2절에서 클래스, 객체, 캡슐화를 배웠습니다.
+      이제 OOP의 두 번째 축인 <strong>상속(inheritance)</strong>과 <strong>다형성(polymorphism)</strong>을 소개합니다.
+      (이 개념들은 Day 2에서 본격적으로 구현하므로, 지금은 개념만 파악하면 됩니다.)
+    </p>
+
+    <div class="term-box">
+      <span class="term">상속(inheritance)</span> — 부모 클래스의 프로퍼티와 메서드를 자식 클래스가 물려받는 것.
+      <code>class ChildClass extends ParentClass;</code> 문법을 사용합니다.
+      "공통 기능은 부모에게, 특수 기능은 자식에게"가 핵심입니다.
+    </div>
+    <div class="term-box">
+      <span class="term">다형성(polymorphism)</span> — 같은 메서드 이름으로 서로 다른 동작을 구현하는 것.
+      <code>virtual</code> 메서드를 자식 클래스에서 <code>override</code>하여 구현합니다.
+      "하나의 이름, 여러 동작"이 핵심입니다.
+    </div>
+
+    <p>
+      검증 환경에서 상속은 이렇게 활용됩니다:
+      "기본 드라이버(BaseDriver)"는 단순히 하나씩 전송하지만,
+      "버스트 드라이버(BurstDriver extends BaseDriver)"는 여러 개를 연속으로 전송합니다.
+      공통 코드(초기화, 보고서)는 부모에, 차별화 코드(전송 방식)는 자식에 작성하면 됩니다.
+    </p>
+
+    <h3>1-3-2. OOP 검증 아키텍처: 세 명의 전문가</h3>
+    <p>
+      절차형 코드에서는 "쓰기, 읽기, 비교"가 모두 하나의 initial 블록에 섞여 있었습니다.
+      OOP 아키텍처에서는 이 세 가지 역할을 <strong>독립된 클래스</strong>로 분리합니다.
+      마치 시험장에서 감독관, 채점관, 채점 기준이 분리되어 있는 것처럼요.
+    </p>
+
+    <ul style="margin: 0 0 16px 24px; font-size: 15px; line-height: 2.2;">
+      <li>
+        <strong>Driver(드라이버)</strong> — <span style="color:#2e7d32">시험감독관</span>.
+        트랜잭션 객체를 받아 RAM 인터페이스에 실제 신호(we, addr, wdata)를 구동(drive)합니다.
+      </li>
+      <li>
+        <strong>Monitor(모니터)</strong> — <span style="color:#e65100">채점관</span>.
+        RAM의 응답 신호(rdata)를 수동적으로 관찰하고 Transaction 객체로 기록합니다.
+        DUT를 직접 건드리지 않습니다 (passive 역할).
+      </li>
+      <li>
+        <strong>Scoreboard(스코어보드)</strong> — <span style="color:#c0392b">정답지 비교표</span>.
+        Driver가 예측한 예상값과 Monitor가 수집한 실제값을 비교하여 Pass/Fail을 판정합니다.
+      </li>
+    </ul>
+
+    <div class="figure">
+      <img src="../../figures/part1/chapter01_fig1.svg" alt="OOP RAM 검증 아키텍처 다이어그램"/>
+      <figcaption>그림 1-1. OOP 검증 아키텍처: Transaction을 중심으로 Driver, Monitor, Scoreboard가 협력한다</figcaption>
+    </div>
+
+    <h3>1-3-3. 왜 분리해야 하는가?</h3>
+    <p>
+      처음 보면 "왜 굳이 나누지?"라는 생각이 들 수 있습니다.
+      분리의 이유는 <strong>변경의 영향을 제한</strong>하기 위해서입니다.
+    </p>
+    <table class="comparison">
+      <thead>
+        <tr>
+          <th>상황</th>
+          <th class="bad">절차형에서의 영향</th>
+          <th class="good">OOP에서의 영향</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>RAM 인터페이스 타이밍 변경</td>
+          <td class="bad">모든 쓰기/읽기 코드 수정</td>
+          <td class="good">Driver만 수정 (Monitor, Scoreboard 무관)</td>
+        </tr>
+        <tr>
+          <td>검증 기준(Pass 조건) 변경</td>
+          <td class="bad">initial 블록 전체 탐색</td>
+          <td class="good">Scoreboard만 수정</td>
+        </tr>
+        <tr>
+          <td>새로운 테스트 시나리오 추가</td>
+          <td class="bad">기존 코드 중간에 삽입 (오염 위험)</td>
+          <td class="good">새 Transaction 객체 추가만으로 충분</td>
+        </tr>
+        <tr>
+          <td>팀원 A=신호 구동, B=검증 담당</td>
+          <td class="bad">같은 파일 동시 수정 (충돌)</td>
+          <td class="good">A는 Driver.sv, B는 Scoreboard.sv 독립 작업</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>1-3-4. 실습: 컴포넌트 분리 코드 실행</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename">code_examples/part1/chapter01_example3.sv</span>
+        <span class="code-compat">Questa / VCS</span>
+      </div>
+      <pre><span class="sv-comment"># 실행 방법</span>
+vlog code_examples/part1/chapter01_example3.sv
+vsim -c tb_oop_components -do "run -all; quit"
+
+<span class="sv-comment"># 예상 출력 (각 컴포넌트가 독립적으로 보고):</span>
+<span class="sv-comment"># === OOP 컴포넌트 분리 검증 시작 ===</span>
+<span class="sv-comment"># [Driver] WRITE addr=0x20 data=0xca</span>
+<span class="sv-comment"># [Monitor] WRITE addr=0x20 data=0xca</span>
+<span class="sv-comment"># [Scoreboard] 예상: addr=0x20 → data=0xca 저장</span>
+<span class="sv-comment"># [Driver] READ  addr=0x20</span>
+<span class="sv-comment"># [Monitor] READ  addr=0x20 data=0xca</span>
+<span class="sv-comment"># [Scoreboard] PASS: addr=0x20, 예상=0xca, 실제=0xca</span>
+<span class="sv-comment"># [Driver] 총 2개 트랜잭션 드라이빙 완료</span>
+<span class="sv-comment"># [Monitor] 총 2개 트랜잭션 관찰 완료</span>
+<span class="sv-comment"># [Scoreboard] 결과: 1 PASS / 0 FAIL</span></pre>
+    </div>
+
+    <aside class="tip">
+      <div class="aside-title">💡 팁 — "OOP 코드가 더 긴 것 아닌가요?"</div>
+      맞습니다. 1-1절의 절차형 코드는 약 150줄, 여기 OOP 예제는 약 120줄입니다.
+      하지만 핵심 차이는 길이가 아니라 <strong>재사용성</strong>입니다.
+      절차형 testbench는 이 RAM 하나에만 쓸 수 있지만,
+      Transaction 클래스와 Driver/Monitor/Scoreboard는
+      <strong>다른 RAM, 다른 DUT, 다른 프로젝트에서도 그대로 재사용</strong>됩니다.
+      오늘 한 번 작성하면 앞으로 계속 씁니다.
+    </aside>
+
+    <aside class="tip">
+      <div class="aside-title">💡 팁 — 아키텍처 전체를 외울 필요 없습니다</div>
+      그림 1-1의 모든 화살표와 클래스 관계를 지금 당장 외울 필요는 없습니다.
+      Day 2에서 Driver, Monitor, Scoreboard를 <strong>하나씩 직접 구현</strong>하면서
+      자연스럽게 전체 구조가 이해됩니다. 지금은 "세 역할이 분리되어 있다"는 개념만 기억하세요.
+    </aside>
+
+    <h3>1-3-5. 브릿지 활동: 절차형 코드를 OOP로 생각하기</h3>
+    <p>
+      1-1절의 절차형 코드(<code>chapter01_example1.sv</code>)를 다시 펼쳐보세요.
+      그 코드에서 아래 질문에 답해보세요 (토론 또는 개인 활동):
+    </p>
+    <ul style="margin: 0 0 16px 24px; font-size: 15px; line-height: 2.2;">
+      <li>"클락 에지 대기 + 신호 설정" 부분은 Driver의 어느 메서드가 될 수 있나요?</li>
+      <li>"if (rdata === expected)" 비교 부분은 어느 컴포넌트의 역할인가요?</li>
+      <li>"expected_data = 8'hAB" 같은 예상값 관리는 어느 클래스에 속해야 할까요?</li>
+    </ul>
+    <p>
+      정답: 신호 설정 → Driver.drive(), 비교 → Scoreboard.check_read(), 예상값 → Scoreboard.predict_write().
+      절차형 코드의 모든 줄이 OOP에서 명확한 역할을 가지게 됩니다.
+    </p>
+
+    <aside class="faq">
+      <div class="aside-title">❓ FAQ — 상속을 쓰지 않으면 어떻게 되나요?</div>
+      <strong>Q: Driver를 상속 없이 그냥 여러 개 만들면 안 되나요?</strong><br/>
+      A: 가능합니다. 하지만 상속 없이 BurstDriver, RandomDriver, ErrorDriver를 각각 만들면
+      <code>report()</code>, <code>tx_count</code> 같은 공통 코드가 모든 클래스에 중복됩니다.
+      나중에 보고서 형식을 바꾸려면 모든 클래스를 찾아서 고쳐야 합니다.
+      상속을 쓰면 공통 코드는 <code>BaseDriver</code> 한 곳에만 있으므로 한 번만 수정하면 됩니다.<br/><br/>
+      <strong>Q: 지금 당장 상속을 쓸 줄 알아야 하나요?</strong><br/>
+      A: 아닙니다. Day 2에서 직접 구현하면서 배웁니다. 오늘은 개념만 파악하면 충분합니다.
+    </aside>
+
+    <aside class="interview">
+      <div class="aside-title">🎯 면접 포인트 — Driver vs Monitor</div>
+      "Driver와 Monitor의 차이를 설명하세요"는 SystemVerilog 검증 면접에서 자주 나오는 질문입니다.<br/><br/>
+      모범 답변: <em>"Driver는 DUT에 자극을 주는 능동적(active) 컴포넌트입니다.
+      반면 Monitor는 DUT의 출력을 수동적으로(passively) 관찰만 하며, 인터페이스에 어떤 신호도 구동하지 않습니다.
+      이 분리를 통해 동일한 Monitor를 여러 검증 환경에서 재사용할 수 있습니다."</em>
+    </aside>
+
+    <aside class="self-check">
+      <div class="aside-title">🔍 자체점검 — 1-3절</div>
+      <ol>
+        <li>
+          Driver, Monitor, Scoreboard 중 "DUT에 신호를 구동하는" 컴포넌트는 어느 것인가요?
+          그리고 "신호를 관찰만 하는" 컴포넌트는 어느 것인가요?
+        </li>
+        <li>
+          RAM의 쓰기 타이밍이 2클락에서 1클락으로 변경되었을 때,
+          OOP 구조에서 어느 클래스만 수정하면 되나요? 그 이유는 무엇인가요?
+        </li>
+        <li>
+          <code>chapter01_example3.sv</code>에서 새로운 테스트 주소(0x50에 0x77 쓰기/읽기)를 추가하려면
+          몇 줄을 추가해야 하나요? 절차형(예제1)과 비교하면 어떤 점이 더 명확한가요?
+        </li>
+      </ol>
+    </aside>
+  </section>
+
+  <!-- ============================================================
+       1-4절: Day 1 정리 & Day 2 미리보기
+       ============================================================ -->
+  <section class="section" id="section-1-4">
+    <h2 class="section-title"><span class="section-num">1-4</span>Day 1 정리 &amp; Day 2 미리보기 <span style="font-size:14px; font-weight:400; color:#888;">(약 15~20분)</span></h2>
+
+    <div class="learning-objectives">
+      <div class="lo-title">학습 목표</div>
+      <ul>
+        <li><strong>요약한다(Summarize)</strong> — Day 1에서 배운 핵심 3가지를 자신의 말로 요약할 수 있다.</li>
+        <li><strong>예측한다(Predict)</strong> — Day 2에서 작성할 코드 구조를 미리보기로 파악할 수 있다.</li>
+      </ul>
+    </div>
+
+    <h3>1-4-1. Day 1 핵심 3가지</h3>
+
+    <table class="comparison">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>핵심 메시지</th>
+          <th>기억할 한 줄</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td>절차형은 확장 한계를 갖는다</td>
+          <td class="good">테스트 N개 → 코드 N×10줄: 유지보수 불가능</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td>클래스는 데이터+동작의 묶음</td>
+          <td class="good">Transaction 클래스 = addr/data/is_write + 메서드들</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td>역할 분리가 유지보수성을 만든다</td>
+          <td class="good">Driver(구동) / Monitor(관찰) / Scoreboard(판정)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="figure">
+      <img src="../../figures/part1/chapter01_fig2.svg" alt="Day 1 학습 경로 시각화"/>
+      <figcaption>그림 1-2. Day 1 학습 경로: 4시간의 여정과 각 절의 연결</figcaption>
+    </div>
+
+    <h3>1-4-2. Day 2에서 작성할 코드 뼈대 (예고)</h3>
+    <p>
+      내일은 오늘 배운 개념들을 실제로 코드로 구현합니다.
+      아래는 Day 2에서 완성할 <code>BaseDriver</code> 클래스의 뼈대입니다.
+      지금은 구조만 파악하면 충분합니다.
+    </p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename">code_examples/part1/chapter01_example4.sv — Day 2 예고</span>
+        <span class="code-compat">Questa / VCS</span>
+      </div>
+      <pre><span class="sv-comment">// Day 2에서 완성할 베이스 드라이버 뼈대</span>
+<span class="sv-keyword">class</span> <span class="sv-type">BaseDriver</span>;
+    <span class="sv-keyword">int</span> tx_count;
+    <span class="sv-keyword">string</span> name;
+
+    <span class="sv-keyword">function new</span>(<span class="sv-keyword">string</span> n = <span class="sv-string">"BaseDriver"</span>);
+        tx_count = 0;
+        name = n;
+    <span class="sv-keyword">endfunction</span>
+
+    <span class="sv-comment">// virtual: 자식 클래스에서 재정의(override) 가능</span>
+    <span class="sv-keyword">virtual task</span> drive_one();
+        <span class="sv-comment">// TODO Day 2: 실제 신호 구동 로직</span>
+    <span class="sv-keyword">endtask</span>
+<span class="sv-keyword">endclass</span>
+
+<span class="sv-comment">// 상속(extends): BaseDriver의 모든 것을 물려받음</span>
+<span class="sv-keyword">class</span> <span class="sv-type">BurstDriver</span> <span class="sv-keyword">extends</span> <span class="sv-type">BaseDriver</span>;
+    <span class="sv-keyword">int</span> burst_length;
+
+    <span class="sv-keyword">function new</span>(<span class="sv-keyword">int</span> burst = 4);
+        <span class="sv-keyword">super</span>.new(<span class="sv-string">"BurstDriver"</span>);  <span class="sv-comment">// 부모 생성자 호출</span>
+        burst_length = burst;
+    <span class="sv-keyword">endfunction</span>
+
+    <span class="sv-comment">// override: 부모의 drive_one을 재정의</span>
+    <span class="sv-keyword">virtual task</span> drive_one();
+        <span class="sv-comment">// TODO: burst 방식으로 연속 전송</span>
+    <span class="sv-keyword">endtask</span>
+<span class="sv-keyword">endclass</span></pre>
+    </div>
+
+    <aside class="tip">
+      <div class="aside-title">💡 팁 — 내일을 위한 마음 준비</div>
+      Day 2 코드 뼈대를 보면서 "이걸 다 이해해야 하나?"라고 느낄 수 있습니다.
+      괜찮습니다. 내일은 이 뼈대를 <strong>줄 단위로, 한 개념씩</strong> 채워나갑니다.
+      지금은 "<code>extends</code>라는 키워드가 상속을 뜻하는구나" 정도만 기억하세요.
+    </aside>
+
+    <aside class="self-check">
+      <div class="aside-title">🔍 자체점검 — Day 1 종합 (3문항)</div>
+      <p style="font-size: 13px; color: #666; margin-bottom: 10px;">2개 이상 답할 수 있으면 Day 2 준비 완료입니다!</p>
+      <ol>
+        <li>
+          절차형 testbench에서 테스트 케이스를 100개로 늘리면 어떤 문제가 발생하나요?
+          OOP를 사용하면 그 문제가 어떻게 해결되나요?
+        </li>
+        <li>
+          <code>Transaction txn = new(8'hFF, 8'h00, 0);</code>가 의미하는 것을 설명하세요.
+          addr, data, is_write 각각의 값은 무엇인가요?
+        </li>
+        <li>
+          Driver, Monitor, Scoreboard 중 하나를 골라서 그 역할을 자신의 비유로 설명해보세요
+          (감독관/채점관/정답지 비유 외의 다른 비유로).
+        </li>
+      </ol>
+      <div class="answer-toggle">
+        힌트: 1. 코드 중복, 유지보수 불가 → 클래스로 재사용 |
+        2. addr=0xFF, data=0x00, is_write=0(읽기) |
+        3. 자유 답안
+      </div>
+    </aside>
+
+    <div class="next-section-banner">
+      <div class="banner-title">Day 2 예고</div>
+      <div class="banner-content">
+        내일은 오늘의 뼈대를 채웁니다 —
+        BaseDriver 완성, Monitor 구현, Scoreboard 연결,
+        그리고 상속으로 BurstDriver 확장까지.
+        오늘 작성한 Transaction 클래스가 모든 컴포넌트의 연결고리가 됩니다.
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-wrapper -->
+</body>
+</html>

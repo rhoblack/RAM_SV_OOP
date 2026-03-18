@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="300" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg"
+     font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <rect width="800" height="300" fill="#f5f6fa" rx="12"/>
+  <text x="400" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1a2e">커버리지 갭 시각화 — 분석 대상</text>
+
+  <!-- Write coverage bar -->
+  <text x="120" y="70" text-anchor="end" font-size="13" fill="#333">write</text>
+  <rect x="130" y="52" width="500" height="28" rx="5" fill="#e0e0e0"/>
+  <rect x="130" y="52" width="500" height="28" rx="5" fill="#43a047" opacity="0.85"/>
+  <text x="640" y="71" font-size="13" font-weight="700" fill="#2e7d32">100%</text>
+
+  <!-- Read coverage bar -->
+  <text x="120" y="115" text-anchor="end" font-size="13" fill="#333">read</text>
+  <rect x="130" y="97" width="500" height="28" rx="5" fill="#e0e0e0"/>
+  <rect x="130" y="97" width="375" height="28" rx="5" fill="#1976d2" opacity="0.85"/>
+  <text x="640" y="116" font-size="13" font-weight="700" fill="#1976d2">75%</text>
+  <!-- gap annotation -->
+  <rect x="505" y="97" width="125" height="28" rx="0" fill="none" stroke="#e53935" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="567" y="116" text-anchor="middle" font-size="11" fill="#e53935">갭 25%</text>
+
+  <!-- Burst coverage bar -->
+  <text x="120" y="160" text-anchor="end" font-size="13" fill="#333">burst</text>
+  <rect x="130" y="142" width="500" height="28" rx="5" fill="#e0e0e0"/>
+  <rect x="130" y="142" width="225" height="28" rx="5" fill="#e65100" opacity="0.85"/>
+  <text x="640" y="161" font-size="13" font-weight="700" fill="#e65100">45%</text>
+  <!-- gap annotation -->
+  <rect x="355" y="142" width="275" height="28" rx="0" fill="none" stroke="#e53935" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="492" y="161" text-anchor="middle" font-size="11" fill="#e53935">갭 55% ← 주요 개선 대상</text>
+
+  <!-- Overall -->
+  <text x="120" y="205" text-anchor="end" font-size="13" fill="#333">전체</text>
+  <rect x="130" y="187" width="500" height="28" rx="5" fill="#e0e0e0"/>
+  <rect x="130" y="187" width="360" height="28" rx="5" fill="#8e24aa" opacity="0.75"/>
+  <text x="640" y="206" font-size="13" font-weight="700" fill="#6a1b9a">72%</text>
+
+  <!-- Code coverage -->
+  <text x="120" y="250" text-anchor="end" font-size="13" fill="#333">코드라인</text>
+  <rect x="130" y="232" width="500" height="28" rx="5" fill="#e0e0e0"/>
+  <rect x="130" y="232" width="455" height="28" rx="5" fill="#546e7a" opacity="0.85"/>
+  <text x="640" y="251" font-size="13" font-weight="700" fill="#37474f">91%</text>
+
+  <!-- Questions overlay -->
+  <rect x="130" y="270" width="500" height="22" rx="4" fill="#fff9e6" stroke="#f9a825" stroke-width="1"/>
+  <text x="380" y="285" text-anchor="middle" font-size="12" fill="#f57f17" font-weight="700">질문: burst=45%인 이유? 어떤 테스트를 추가해야 하나?</text>
+</svg>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="440" viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <!-- Background -->
+  <rect width="800" height="440" fill="#f5f6fa" rx="12"/>
+  <text x="400" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a2e">택배 시스템 비유 — 검증 컴포넌트 역할 매핑</text>
+
+  <!-- Transaction box -->
+  <rect x="30" y="60" width="160" height="140" rx="10" fill="#fff9e6" stroke="#f9a825" stroke-width="2"/>
+  <rect x="30" y="60" width="160" height="36" rx="10" fill="#f9a825"/>
+  <rect x="30" y="88" width="160" height="8" fill="#f9a825"/>
+  <text x="110" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="white">택배 주문서</text>
+  <text x="110" y="115" text-anchor="middle" font-size="19">📦</text>
+  <text x="42" y="140" font-size="11" fill="#555">- 배송지 주소 = addr</text>
+  <text x="42" y="156" font-size="11" fill="#555">- 물건 내용물 = data</text>
+  <text x="42" y="172" font-size="11" fill="#555">- 발송 여부 = we</text>
+  <text x="110" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#e65100">RAMTransaction</text>
+
+  <!-- Driver box -->
+  <rect x="230" y="60" width="160" height="140" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <rect x="230" y="60" width="160" height="36" rx="10" fill="#43a047"/>
+  <rect x="230" y="88" width="160" height="8" fill="#43a047"/>
+  <text x="310" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="white">배송 기사</text>
+  <text x="310" y="115" text-anchor="middle" font-size="19">🚚</text>
+  <text x="242" y="140" font-size="11" fill="#555">- 주문서를 받아</text>
+  <text x="242" y="156" font-size="11" fill="#555">- 실제 배달 실행</text>
+  <text x="242" y="172" font-size="11" fill="#555">- 인터페이스 드라이브</text>
+  <text x="310" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d32">RAMDriver</text>
+
+  <!-- RAM (DUT) box -->
+  <rect x="430" y="60" width="140" height="140" rx="10" fill="#fce4ec" stroke="#e91e63" stroke-width="2.5"/>
+  <rect x="430" y="60" width="140" height="36" rx="10" fill="#e91e63"/>
+  <rect x="430" y="88" width="140" height="8" fill="#e91e63"/>
+  <text x="500" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="white">창고 (RAM)</text>
+  <text x="500" y="115" text-anchor="middle" font-size="19">🏭</text>
+  <text x="442" y="140" font-size="11" fill="#555">- 물건 보관/반출</text>
+  <text x="442" y="156" font-size="11" fill="#555">- 주소별 저장공간</text>
+  <text x="442" y="172" font-size="11" fill="#555">- DUT (Design Under Test)</text>
+  <text x="500" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#880e4f">RAM DUT</text>
+
+  <!-- Monitor box -->
+  <rect x="610" y="60" width="160" height="140" rx="10" fill="#e3f2fd" stroke="#1976d2" stroke-width="2"/>
+  <rect x="610" y="60" width="160" height="36" rx="10" fill="#1976d2"/>
+  <rect x="610" y="88" width="160" height="8" fill="#1976d2"/>
+  <text x="690" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="white">CCTV / 감시자</text>
+  <text x="690" y="115" text-anchor="middle" font-size="19">📹</text>
+  <text x="622" y="140" font-size="11" fill="#555">- 모든 거래를 녹화</text>
+  <text x="622" y="156" font-size="11" fill="#555">- 실제 동작 기록</text>
+  <text x="622" y="172" font-size="11" fill="#555">- 인터페이스 관찰</text>
+  <text x="690" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#0d47a1">RAMMonitor</text>
+
+  <!-- Scoreboard box (bottom center) -->
+  <rect x="290" y="270" width="220" height="120" rx="10" fill="#f3e5f5" stroke="#8e24aa" stroke-width="2"/>
+  <rect x="290" y="270" width="220" height="36" rx="10" fill="#8e24aa"/>
+  <rect x="290" y="298" width="220" height="8" fill="#8e24aa"/>
+  <text x="400" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="white">택배 감사팀 (Scoreboard)</text>
+  <text x="400" y="330" text-anchor="middle" font-size="19">🔍</text>
+  <text x="302" y="352" font-size="11" fill="#555">- 주문서 vs 실제 배달 비교</text>
+  <text x="302" y="366" font-size="11" fill="#555">- 불일치 발견 = 오류 검출</text>
+  <text x="400" y="384" text-anchor="middle" font-size="11" font-weight="700" fill="#6a1b9a">RAMScoreboard</text>
+
+  <!-- Flow arrows -->
+  <!-- Transaction -> Driver -->
+  <line x1="192" y1="130" x2="228" y2="130" stroke="#f9a825" stroke-width="2.5"/>
+  <polygon points="228,130 218,125 218,135" fill="#f9a825"/>
+  <text x="210" y="122" text-anchor="middle" font-size="10" fill="#f57f17">주문서 전달</text>
+
+  <!-- Driver -> RAM -->
+  <line x1="392" y1="130" x2="428" y2="130" stroke="#43a047" stroke-width="2.5"/>
+  <polygon points="428,130 418,125 418,135" fill="#43a047"/>
+  <text x="410" y="122" text-anchor="middle" font-size="10" fill="#2e7d32">배달 실행</text>
+
+  <!-- RAM -> Monitor -->
+  <line x1="572" y1="130" x2="608" y2="130" stroke="#1976d2" stroke-width="2.5"/>
+  <polygon points="608,130 598,125 598,135" fill="#1976d2"/>
+  <text x="590" y="122" text-anchor="middle" font-size="10" fill="#0d47a1">결과 관찰</text>
+
+  <!-- Monitor -> Scoreboard -->
+  <line x1="690" y1="202" x2="690" y2="250" stroke="#1976d2" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="690" y1="250" x2="512" y2="270" stroke="#1976d2" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <polygon points="512,270 520,263 522,273" fill="#1976d2"/>
+  <text x="630" y="260" text-anchor="middle" font-size="10" fill="#0d47a1">관찰값 전달</text>
+
+  <!-- Transaction -> Scoreboard -->
+  <line x1="110" y1="200" x2="110" y2="320" stroke="#f9a825" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="110" y1="320" x2="288" y2="320" stroke="#f9a825" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <polygon points="288,320 278,315 278,325" fill="#f9a825"/>
+  <text x="190" y="315" text-anchor="middle" font-size="10" fill="#f57f17">예상값 전달</text>
+
+  <!-- Flow label -->
+  <text x="400" y="422" text-anchor="middle" font-size="12" fill="#888" font-style="italic">택배 주문서(Transaction)가 기사(Driver)를 통해 창고(RAM)에 전달되고, CCTV(Monitor)가 관찰하여 감사팀(Scoreboard)이 검증</text>
+</svg>

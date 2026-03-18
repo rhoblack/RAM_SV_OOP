@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="260" viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg"
+     font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <rect width="800" height="260" fill="#f5f6fa" rx="12"/>
+  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1a2e">스캐폴딩 점진적 해제 — 레벨별 자율도</text>
+
+  <!-- Level bars -->
+  <!-- L1 -->
+  <rect x="60" y="55" width="600" height="42" rx="6" fill="#e3f2fd" stroke="#1976d2" stroke-width="1.5"/>
+  <rect x="60" y="55" width="540" height="42" rx="6" fill="#1976d2" opacity="0.85"/>
+  <text x="76" y="82" font-size="14" font-weight="700" fill="white">레벨 1 (0.75h)  스캐폴딩 90%</text>
+  <text x="676" y="82" font-size="13" fill="#1976d2">10%</text>
+
+  <!-- L2 -->
+  <rect x="60" y="112" width="600" height="42" rx="6" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+  <rect x="60" y="112" width="300" height="42" rx="6" fill="#43a047" opacity="0.85"/>
+  <text x="76" y="139" font-size="14" font-weight="700" fill="white">레벨 2 (1h)  스캐폴딩 50%</text>
+  <text x="376" y="139" font-size="13" fill="#43a047">자유 구현 50%</text>
+
+  <!-- L3 -->
+  <rect x="60" y="169" width="600" height="42" rx="6" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+  <rect x="60" y="169" width="120" height="42" rx="6" fill="#e65100" opacity="0.85"/>
+  <text x="76" y="196" font-size="14" font-weight="700" fill="white">L3</text>
+  <text x="196" y="196" font-size="13" fill="#e65100">레벨 3 (0.75h)  분석 프레임 20%  →  자유 분석 80%</text>
+
+  <!-- 3-2 -->
+  <rect x="60" y="224" width="600" height="24" rx="5" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.5"/>
+  <rect x="60" y="224" width="60" height="24" rx="5" fill="#8e24aa" opacity="0.7"/>
+  <text x="76" y="241" font-size="12" font-weight="700" fill="white">10%</text>
+  <text x="136" y="241" font-size="12" fill="#6a1b9a">3-2 설계 패턴 (1h)  개념만 제공 → 학생이 직접 코드에 패턴명 붙이기</text>
+
+  <!-- Axis label -->
+  <text x="60" y="252" font-size="11" fill="#888">← 교재 제공</text>
+  <text x="608" y="252" font-size="11" fill="#888" text-anchor="end">학생 자율 →</text>
+</svg>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="520" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <!-- Background -->
+  <rect width="800" height="520" fill="#f5f6fa" rx="12"/>
+  <text x="400" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a2e">RAM 검증 아키텍처 — 클래스 상속 구조</text>
+
+  <!-- Base Classes (top row) -->
+  <!-- BaseTransaction -->
+  <rect x="40" y="60" width="180" height="110" rx="8" fill="#e8f4fd" stroke="#1976d2" stroke-width="2"/>
+  <rect x="40" y="60" width="180" height="30" rx="8" fill="#1976d2"/>
+  <rect x="40" y="82" width="180" height="8" fill="#1976d2"/>
+  <text x="130" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="white">&lt;&lt;abstract&gt;&gt; BaseTransaction</text>
+  <text x="52" y="108" font-size="11" fill="#333">+ addr: logic [7:0]</text>
+  <text x="52" y="122" font-size="11" fill="#333">+ data: logic [7:0]</text>
+  <text x="52" y="136" font-size="11" fill="#333">+ we: logic</text>
+  <text x="52" y="150" font-size="11" fill="#555" font-style="italic">+ display(): void</text>
+
+  <!-- BaseDriver -->
+  <rect x="260" y="60" width="180" height="110" rx="8" fill="#e8f4fd" stroke="#1976d2" stroke-width="2"/>
+  <rect x="260" y="60" width="180" height="30" rx="8" fill="#1976d2"/>
+  <rect x="260" y="82" width="180" height="8" fill="#1976d2"/>
+  <text x="350" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="white">&lt;&lt;abstract&gt;&gt; BaseDriver</text>
+  <text x="272" y="108" font-size="11" fill="#333">+ vif: virtual ram_if</text>
+  <text x="272" y="122" font-size="11" fill="#555" font-style="italic">+ drive(tr): void</text>
+  <text x="272" y="136" font-size="11" fill="#555" font-style="italic">+ reset(): void</text>
+
+  <!-- BaseMonitor -->
+  <rect x="480" y="60" width="180" height="110" rx="8" fill="#e8f4fd" stroke="#1976d2" stroke-width="2"/>
+  <rect x="480" y="60" width="180" height="30" rx="8" fill="#1976d2"/>
+  <rect x="480" y="82" width="180" height="8" fill="#1976d2"/>
+  <text x="570" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="white">&lt;&lt;abstract&gt;&gt; BaseMonitor</text>
+  <text x="492" y="108" font-size="11" fill="#333">+ vif: virtual ram_if</text>
+  <text x="492" y="122" font-size="11" fill="#555" font-style="italic">+ capture(): BaseTransaction</text>
+  <text x="492" y="136" font-size="11" fill="#555" font-style="italic">+ run(): void</text>
+
+  <!-- BaseScoreboard -->
+  <rect x="660" y="60" width="120" height="110" rx="8" fill="#e8f4fd" stroke="#1976d2" stroke-width="2"/>
+  <rect x="660" y="60" width="120" height="30" rx="8" fill="#1976d2"/>
+  <rect x="660" y="82" width="120" height="8" fill="#1976d2"/>
+  <text x="720" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="white">&lt;&lt;abstract&gt;&gt;</text>
+  <text x="720" y="91" text-anchor="middle" font-size="11" font-weight="700" fill="white">BaseScoreboard</text>
+  <text x="672" y="112" font-size="10" fill="#555" font-style="italic">+ check(): void</text>
+  <text x="672" y="126" font-size="10" fill="#555" font-style="italic">+ report(): void</text>
+  <text x="672" y="140" font-size="10" fill="#333">+ err_cnt: int</text>
+  <text x="672" y="154" font-size="10" fill="#333">+ pass_cnt: int</text>
+
+  <!-- Inheritance arrows (down) -->
+  <!-- BaseTransaction -> RAMTransaction -->
+  <line x1="130" y1="170" x2="130" y2="240" stroke="#1976d2" stroke-width="2" stroke-dasharray="5,3"/>
+  <polygon points="130,240 124,228 136,228" fill="#1976d2"/>
+
+  <!-- BaseDriver -> RAMDriver -->
+  <line x1="350" y1="170" x2="350" y2="240" stroke="#1976d2" stroke-width="2" stroke-dasharray="5,3"/>
+  <polygon points="350,240 344,228 356,228" fill="#1976d2"/>
+
+  <!-- BaseMonitor -> RAMMonitor -->
+  <line x1="570" y1="170" x2="570" y2="240" stroke="#1976d2" stroke-width="2" stroke-dasharray="5,3"/>
+  <polygon points="570,240 564,228 576,228" fill="#1976d2"/>
+
+  <!-- BaseScoreboard -> RAMScoreboard -->
+  <line x1="720" y1="170" x2="720" y2="240" stroke="#1976d2" stroke-width="2" stroke-dasharray="5,3"/>
+  <polygon points="720,240 714,228 726,228" fill="#1976d2"/>
+
+  <!-- Derived Classes (middle row) -->
+  <!-- RAMTransaction -->
+  <rect x="40" y="240" width="180" height="120" rx="8" fill="#e3f2fd" stroke="#0d47a1" stroke-width="2"/>
+  <rect x="40" y="240" width="180" height="30" rx="8" fill="#0d47a1"/>
+  <rect x="40" y="262" width="180" height="8" fill="#0d47a1"/>
+  <text x="130" y="260" text-anchor="middle" font-size="12" font-weight="700" fill="white">RAMTransaction</text>
+  <text x="52" y="286" font-size="11" fill="#333">+ burst_len: int</text>
+  <text x="52" y="300" font-size="11" fill="#333">+ delay: int</text>
+  <text x="52" y="314" font-size="11" fill="#555" font-style="italic">+ display(): void (override)</text>
+  <text x="52" y="328" font-size="11" fill="#555" font-style="italic">+ randomize(): void</text>
+
+  <!-- RAMDriver -->
+  <rect x="260" y="240" width="180" height="120" rx="8" fill="#e3f2fd" stroke="#0d47a1" stroke-width="2"/>
+  <rect x="260" y="240" width="180" height="30" rx="8" fill="#0d47a1"/>
+  <rect x="260" y="262" width="180" height="8" fill="#0d47a1"/>
+  <text x="350" y="260" text-anchor="middle" font-size="12" font-weight="700" fill="white">RAMDriver</text>
+  <text x="272" y="286" font-size="11" fill="#555" font-style="italic">+ drive(tr): void (override)</text>
+  <text x="272" y="300" font-size="11" fill="#555" font-style="italic">+ reset(): void (override)</text>
+  <text x="272" y="314" font-size="11" fill="#333">+ clk_period: int</text>
+
+  <!-- RAMMonitor -->
+  <rect x="480" y="240" width="180" height="120" rx="8" fill="#e3f2fd" stroke="#0d47a1" stroke-width="2"/>
+  <rect x="480" y="240" width="180" height="30" rx="8" fill="#0d47a1"/>
+  <rect x="480" y="262" width="180" height="8" fill="#0d47a1"/>
+  <text x="570" y="260" text-anchor="middle" font-size="12" font-weight="700" fill="white">RAMMonitor</text>
+  <text x="492" y="286" font-size="11" fill="#555" font-style="italic">+ capture(): RAMTransaction</text>
+  <text x="492" y="300" font-size="11" fill="#555" font-style="italic">+ run(): void (override)</text>
+  <text x="492" y="314" font-size="11" fill="#333">+ observed_q[$]: queue</text>
+
+  <!-- RAMScoreboard -->
+  <rect x="660" y="240" width="120" height="120" rx="8" fill="#e3f2fd" stroke="#0d47a1" stroke-width="2"/>
+  <rect x="660" y="240" width="120" height="30" rx="8" fill="#0d47a1"/>
+  <rect x="660" y="262" width="120" height="8" fill="#0d47a1"/>
+  <text x="720" y="260" text-anchor="middle" font-size="11" font-weight="700" fill="white">RAMScoreboard</text>
+  <text x="672" y="286" font-size="10" fill="#555" font-style="italic">+ check(): void</text>
+  <text x="672" y="300" font-size="10" fill="#555" font-style="italic">+ report(): void</text>
+  <text x="672" y="314" font-size="10" fill="#333">+ mem_model[256]</text>
+
+  <!-- Data Flow Arrows (bottom) -->
+  <!-- RAMTransaction -> RAMDriver -->
+  <line x1="220" y1="310" x2="258" y2="310" stroke="#27ae60" stroke-width="2"/>
+  <polygon points="258,310 248,305 248,315" fill="#27ae60"/>
+  <text x="239" y="305" text-anchor="middle" font-size="10" fill="#27ae60">drive</text>
+
+  <!-- RAMTransaction -> RAMMonitor -->
+  <line x1="440" y1="310" x2="478" y2="310" stroke="#27ae60" stroke-width="2"/>
+  <polygon points="478,310 468,305 468,315" fill="#27ae60"/>
+  <text x="459" y="305" text-anchor="middle" font-size="10" fill="#27ae60">observe</text>
+
+  <!-- RAMMonitor -> RAMScoreboard -->
+  <line x1="660" y1="300" x2="662" y2="300" stroke="#27ae60" stroke-width="2"/>
+  <text x="635" y="295" text-anchor="middle" font-size="11" fill="#27ae60">check</text>
+
+  <!-- Testcase (bottom center) -->
+  <rect x="240" y="400" width="320" height="90" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+  <rect x="240" y="400" width="320" height="30" rx="8" fill="#e65100"/>
+  <rect x="240" y="422" width="320" height="8" fill="#e65100"/>
+  <text x="400" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="white">RAMBasicTestcase / RAMBurstTestcase</text>
+  <text x="252" y="446" font-size="11" fill="#333">driver: RAMDriver, monitor: RAMMonitor</text>
+  <text x="252" y="460" font-size="11" fill="#333">scoreboard: RAMScoreboard</text>
+  <text x="252" y="474" font-size="11" fill="#555" font-style="italic">+ run(): void (테스트 시나리오 실행)</text>
+
+  <!-- Arrows from Testcase to components -->
+  <line x1="350" y1="400" x2="350" y2="362" stroke="#e65100" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="350,362 345,372 355,372" fill="#e65100"/>
+  <line x1="400" y1="400" x2="570" y2="362" stroke="#e65100" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="570,362 562,368 572,372" fill="#e65100"/>
+
+  <!-- Legend -->
+  <rect x="40" y="460" width="200" height="50" rx="6" fill="white" stroke="#ccc" stroke-width="1"/>
+  <text x="52" y="478" font-size="11" font-weight="700" fill="#333">범례</text>
+  <line x1="52" y1="490" x2="80" y2="490" stroke="#1976d2" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="84" y="494" font-size="10" fill="#333">상속 (inheritance)</text>
+  <line x1="52" y1="503" x2="80" y2="503" stroke="#27ae60" stroke-width="2"/>
+  <text x="84" y="507" font-size="10" fill="#333">데이터 흐름 (data flow)</text>
+</svg>

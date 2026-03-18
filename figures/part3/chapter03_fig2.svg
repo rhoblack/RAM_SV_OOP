@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="320" viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg"
+     font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <rect width="800" height="320" fill="#f5f6fa" rx="12"/>
+  <text x="400" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1a2e">3일 누적 코드 진화 — 복잡도 &amp; 라인 수</text>
+
+  <!-- Grid lines -->
+  <line x1="100" y1="60" x2="100" y2="240" stroke="#ccc" stroke-width="1"/>
+  <line x1="100" y1="240" x2="700" y2="240" stroke="#ccc" stroke-width="1"/>
+  <line x1="100" y1="60" x2="700" y2="60"  stroke="#eee" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="100" y1="120" x2="700" y2="120" stroke="#eee" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="100" y1="180" x2="700" y2="180" stroke="#eee" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Y axis labels -->
+  <text x="90" y="244" text-anchor="end" font-size="11" fill="#888">0</text>
+  <text x="90" y="184" text-anchor="end" font-size="11" fill="#888">100</text>
+  <text x="90" y="124" text-anchor="end" font-size="11" fill="#888">200</text>
+  <text x="90" y="64"  text-anchor="end" font-size="11" fill="#888">300+</text>
+
+  <!-- Day markers -->
+  <text x="220" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">Day 1</text>
+  <text x="400" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">Day 2</text>
+  <text x="580" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">Day 3</text>
+
+  <!-- Lines of Code (blue) -->
+  <polyline points="220,220 400,150 580,80" fill="none" stroke="#1976d2" stroke-width="3"/>
+  <circle cx="220" cy="220" r="6" fill="#1976d2"/>
+  <circle cx="400" cy="150" r="6" fill="#1976d2"/>
+  <circle cx="580" cy="80"  r="6" fill="#1976d2"/>
+  <text x="220" y="215" text-anchor="middle" font-size="11" fill="#1976d2">~40줄</text>
+  <text x="400" y="145" text-anchor="middle" font-size="11" fill="#1976d2">~150줄</text>
+  <text x="580" y="75"  text-anchor="middle" font-size="11" fill="#1976d2">~300줄</text>
+
+  <!-- Complexity (orange) -->
+  <polyline points="220,230 400,185 580,120" fill="none" stroke="#e65100" stroke-width="3" stroke-dasharray="6,3"/>
+  <circle cx="220" cy="230" r="6" fill="#e65100"/>
+  <circle cx="400" cy="185" r="6" fill="#e65100"/>
+  <circle cx="580" cy="120" r="6" fill="#e65100"/>
+  <text x="220" y="237" text-anchor="middle" font-size="10" fill="#e65100">절차형</text>
+  <text x="400" y="200" text-anchor="middle" font-size="10" fill="#e65100">OOP 기반</text>
+  <text x="580" y="134" text-anchor="middle" font-size="10" fill="#e65100">패턴 적용</text>
+
+  <!-- Legend -->
+  <line x1="120" y1="280" x2="150" y2="280" stroke="#1976d2" stroke-width="3"/>
+  <text x="155" y="284" font-size="12" fill="#1976d2">코드 라인 수</text>
+  <line x1="280" y1="280" x2="310" y2="280" stroke="#e65100" stroke-width="3" stroke-dasharray="6,3"/>
+  <text x="315" y="284" font-size="12" fill="#e65100">검증 복잡도 (클래스 수)</text>
+
+  <!-- Annotation -->
+  <rect x="590" y="88" width="150" height="40" rx="6" fill="white" stroke="#8e24aa" stroke-width="1.5"/>
+  <text x="665" y="104" text-anchor="middle" font-size="11" fill="#6a1b9a" font-weight="700">커버리지 분석</text>
+  <text x="665" y="120" text-anchor="middle" font-size="11" fill="#6a1b9a">+ 설계 패턴</text>
+</svg>

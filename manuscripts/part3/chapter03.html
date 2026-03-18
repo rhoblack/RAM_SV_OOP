@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chapter 3 — 실습 &amp; 심화 | SystemVerilog OOP 3일 특강</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      font-size: 16px; line-height: 1.8; color: #222; background: #f5f6fa;
+    }
+    .page-wrapper {
+      max-width: 900px; margin: 0 auto; background: white;
+      padding: 40px 60px 80px; box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    }
+    .chapter-header {
+      border-left: 6px solid #3a86ff; padding: 20px 24px;
+      background: linear-gradient(135deg, #f0f4ff 0%, #e8f4fd 100%);
+      border-radius: 0 10px 10px 0; margin-bottom: 40px;
+    }
+    .chapter-header .part-label { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .chapter-header h1 { font-size: 26px; color: #1a1a2e; font-weight: 700; line-height: 1.3; }
+    .chapter-header .subtitle { font-size: 14px; color: #555; margin-top: 8px; }
+    .chapter-header .meta { margin-top: 14px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .meta-badge { background: white; border: 1px solid #c8d8ff; border-radius: 20px; padding: 4px 14px; font-size: 12px; color: #3a86ff; }
+
+    .section { margin-top: 56px; }
+    .section-title { font-size: 22px; font-weight: 700; color: #1a1a2e; border-bottom: 2px solid #3a86ff; padding-bottom: 8px; margin-bottom: 24px; }
+    .section-title .section-num { color: #3a86ff; margin-right: 8px; }
+    h3 { font-size: 17px; color: #2d3748; margin: 28px 0 12px; font-weight: 600; }
+
+    .learning-objectives { background: #f0f4ff; border-left: 4px solid #3a86ff; border-radius: 0 8px 8px 0; padding: 18px 22px; margin-bottom: 28px; }
+    .learning-objectives .lo-title { font-size: 13px; font-weight: 700; color: #3a86ff; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+    .learning-objectives ul { list-style: none; padding: 0; }
+    .learning-objectives ul li { padding: 3px 0; font-size: 14px; color: #333; display: flex; align-items: flex-start; gap: 8px; }
+    .learning-objectives ul li::before { content: "▶"; color: #3a86ff; font-size: 10px; margin-top: 5px; flex-shrink: 0; }
+
+    p { margin-bottom: 16px; font-size: 15.5px; line-height: 1.85; color: #333; }
+
+    aside { border-radius: 8px; padding: 18px 22px; margin: 24px 0; font-size: 14.5px; line-height: 1.75; }
+    aside .aside-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    aside.tip { background: #fffde7; border-left: 4px solid #f9a825; }
+    aside.tip .aside-title { color: #f57f17; }
+    aside.faq { background: #e8f5e9; border-left: 4px solid #43a047; }
+    aside.faq .aside-title { color: #2e7d32; }
+    aside.interview { background: #e3f2fd; border-left: 4px solid #1976d2; }
+    aside.interview .aside-title { color: #0d47a1; }
+    aside.instructor { background: #fce4ec; border-left: 4px solid #e91e63; }
+    aside.instructor .aside-title { color: #880e4f; }
+    aside.self-check { background: #f3e5f5; border-left: 4px solid #8e24aa; }
+    aside.self-check .aside-title { color: #6a1b9a; }
+    aside.self-check ol { padding-left: 20px; }
+    aside.self-check ol li { margin-bottom: 6px; }
+    aside.self-check .answer-toggle { margin-top: 12px; font-size: 13px; color: #777; font-style: italic; }
+
+    .code-block { margin: 20px 0; border-radius: 8px; overflow: hidden; border: 1px solid #dde2ee; }
+    .code-block .code-header { background: #1a1a2e; color: #abb2bf; font-size: 12px; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .code-block .code-filename { color: #e6c07b; font-family: 'Consolas', monospace; }
+    .code-block .code-compat { font-size: 11px; color: #888; }
+    .code-block pre { background: #282c34; color: #abb2bf; padding: 18px 20px; overflow-x: auto; margin: 0; font-family: 'Consolas', 'Courier New', monospace; font-size: 13.5px; line-height: 1.7; }
+    .sv-keyword { color: #c678dd; font-weight: bold; }
+    .sv-type    { color: #e5c07b; }
+    .sv-string  { color: #98c379; }
+    .sv-comment { color: #7f8c8d; font-style: italic; }
+    .sv-number  { color: #d19a66; }
+    .sv-system  { color: #61afef; }
+    .sv-todo    { color: #ff9800; font-weight: bold; background: rgba(255,152,0,0.1); padding: 0 2px; border-radius: 2px; }
+
+    .figure { margin: 28px 0; text-align: center; }
+    .figure img, .figure object { max-width: 100%; border-radius: 8px; border: 1px solid #e0e0e0; }
+    .figure figcaption { font-size: 13px; color: #666; margin-top: 8px; font-style: italic; }
+
+    table.comparison { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+    table.comparison th { background: #3a86ff; color: white; padding: 10px 14px; text-align: left; }
+    table.comparison td { padding: 9px 14px; border-bottom: 1px solid #eee; }
+    table.comparison tr:nth-child(even) td { background: #f8f9ff; }
+    table.comparison .bad  { color: #c0392b; }
+    table.comparison .good { color: #27ae60; }
+
+    .highlight { background: linear-gradient(120deg, #ffeaa7 0%, #ffeaa7 100%); padding: 0 3px; border-radius: 2px; }
+    strong { color: #1a1a2e; }
+
+    /* 레벨 배지 */
+    .level-badge {
+      display: inline-block; border-radius: 20px; padding: 5px 18px;
+      font-size: 13px; font-weight: 700; margin-bottom: 12px;
+    }
+    .level-badge.l1 { background: #e3f2fd; color: #1565c0; border: 2px solid #1976d2; }
+    .level-badge.l2 { background: #e8f5e9; color: #2e7d32; border: 2px solid #43a047; }
+    .level-badge.l3 { background: #fff3e0; color: #bf360c; border: 2px solid #e65100; }
+    .level-badge.l32{ background: #f3e5f5; color: #6a1b9a; border: 2px solid #8e24aa; }
+
+    /* 완료 배너 */
+    .level-complete {
+      background: linear-gradient(135deg, #43a047 0%, #1b5e20 100%);
+      color: white; border-radius: 10px; padding: 16px 24px; margin: 28px 0;
+      text-align: center; font-size: 16px; font-weight: 700;
+    }
+
+    /* 선택지 카드 */
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .choice-card { border: 2px solid #ddd; border-radius: 10px; padding: 16px; background: white; }
+    .choice-card h4 { font-size: 14px; margin-bottom: 8px; }
+    .choice-card.a { border-color: #1976d2; }
+    .choice-card.a h4 { color: #1976d2; }
+    .choice-card.b { border-color: #43a047; }
+    .choice-card.b h4 { color: #43a047; }
+    .choice-card.c { border-color: #e65100; }
+    .choice-card.c h4 { color: #e65100; }
+
+    /* 힌트 접기 스타일 */
+    .hint-block { border: 1px solid #ffc107; border-radius: 8px; margin: 12px 0; overflow: hidden; }
+    .hint-block .hint-header { background: #fff8e1; padding: 10px 16px; font-size: 13px; font-weight: 700; color: #f57f17; cursor: pointer; }
+    .hint-block .hint-body { padding: 14px 16px; background: #fffde7; font-size: 13.5px; }
+
+    /* 패턴 카드 */
+    .pattern-card { border-left: 5px solid #8e24aa; background: #f3e5f5; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 20px 0; }
+    .pattern-card .pattern-name { font-size: 15px; font-weight: 700; color: #6a1b9a; margin-bottom: 6px; }
+    .pattern-card .pattern-map { font-size: 13px; color: #555; margin-top: 8px; }
+
+    /* UVM 대응표 */
+    .uvm-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    .uvm-table th { background: #4a148c; color: white; padding: 9px 14px; text-align: left; }
+    .uvm-table td { padding: 8px 14px; border-bottom: 1px solid #e1bee7; }
+    .uvm-table tr:nth-child(even) td { background: #f8f0ff; }
+    .uvm-table .arrow { color: #8e24aa; font-weight: 700; text-align: center; }
+
+    .next-section-banner { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 10px; padding: 20px 28px; margin-top: 40px; }
+    .next-section-banner .banner-title { font-size: 14px; opacity: 0.8; margin-bottom: 4px; }
+    .next-section-banner .banner-content { font-size: 16px; font-weight: 600; }
+
+    @media (max-width: 640px) {
+      .page-wrapper { padding: 24px 20px 60px; }
+      .section-title { font-size: 19px; }
+      .choice-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="chapter-header">
+    <div class="part-label">Part 3 · Day 3</div>
+    <h1>Chapter 3 — 단계별 실습 &amp; 설계 패턴</h1>
+    <div class="subtitle">Chapter 1+2 코드를 직접 확장하며 완성하는 4시간 — 스캐폴딩 90% → 0%</div>
+    <div class="meta">
+      <span class="meta-badge">총 4시간</span>
+      <span class="meta-badge">실습 100%</span>
+      <span class="meta-badge">누적 코드 기반</span>
+      <span class="meta-badge">Questa / VCS 호환</span>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       워밍업 체크리스트
+       ============================================================ -->
+  <section class="section" id="warmup">
+    <h2 class="section-title"><span class="section-num">준비</span>5분 워밍업 — Chapter 1+2 기억 확인</h2>
+
+    <aside class="instructor">
+      <div class="aside-title">📌 강사팁 — Day 3 시작 5분</div>
+      <p>아래 체크리스트를 화면에 띄우고, 수강생이 옆 사람과 30초씩 확인하게 하세요. "3개 이상 기억나면 시작 준비 완료"라고 안내합니다. 부족한 부분은 해당 챕터 코드를 열어두도록 합니다.</p>
+    </aside>
+
+    <div style="background:#f8f9ff; border:1px solid #c8d8ff; border-radius:8px; padding:20px 24px; margin:16px 0;">
+      <p style="font-weight:700; color:#3a86ff; margin-bottom:12px;">Day 1+2 핵심 체크리스트</p>
+      <table style="width:100%; font-size:14px; border-collapse:collapse;">
+        <tr><td style="padding:6px 0; width:28px;">☐</td><td><code>class RAMTransaction extends BaseTransaction</code> — 상속 문법을 쓸 수 있다</td></tr>
+        <tr><td style="padding:6px 0;">☐</td><td><code>super.new(a, d, w)</code> — 부모 생성자 호출을 기억한다</td></tr>
+        <tr><td style="padding:6px 0;">☐</td><td><code>virtual task drive(BaseTransaction tr)</code> — virtual의 역할을 설명할 수 있다</td></tr>
+        <tr><td style="padding:6px 0;">☐</td><td><code>fork mon.run(); join_none</code> — Monitor를 백그라운드로 실행하는 방법을 안다</td></tr>
+        <tr><td style="padding:6px 0;">☐</td><td><code>BaseTestcase tc; tc = new RAMBurstTestcase(...)</code> — 다형성 핸들 교체를 설명할 수 있다</td></tr>
+      </table>
+    </div>
+
+    <div class="figure">
+      <object data="../../figures/part3/chapter03_fig1.svg" type="image/svg+xml" width="800" height="260">
+        <img src="../../figures/part3/chapter03_fig1.svg" alt="스캐폴딩 점진적 해제"/>
+      </object>
+      <figcaption>그림 3-1. 오늘의 학습 구조 — 레벨이 올라갈수록 스캐폴딩이 줄어들고 자유도가 높아집니다.</figcaption>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3-1-1절: 레벨 1 — 기본 검증
+       ============================================================ -->
+  <section class="section" id="section-3-1-1">
+    <div class="level-badge l1">레벨 1 (0.75h) · 개인 실습 · 스캐폴딩 90%</div>
+    <h2 class="section-title"><span class="section-num">3-1-1</span>레벨 1: 기본 검증 완성 — burst_write/read 추가</h2>
+
+    <div class="learning-objectives">
+      <div class="lo-title">학습 목표 (Bloom: Apply)</div>
+      <ul>
+        <li><strong>적용한다(Apply)</strong> — Chapter 02의 RAMDriver/Scoreboard를 상속하여 burst_write(), burst_read(), burst_check() 메서드를 완성할 수 있다.</li>
+        <li><strong>실행한다(Execute)</strong> — 완성된 코드를 컴파일·시뮬레이션하여 PASS 출력을 확인할 수 있다.</li>
+      </ul>
+    </div>
+
+    <h3>과제 설명 — 5개 TODO를 채우세요</h3>
+
+    <p>
+      <code>chapter03_level1_frame.sv</code>는 Chapter 02 코드를 그대로 상속한 뼈대입니다.
+      <span class="highlight">[TODO 1~5] 표시된 5개 빈칸만 채우면 Burst 쓰기/읽기 검증이 완성됩니다.</span>
+      한 빈칸당 평균 3~7줄이면 충분합니다.
+    </p>
+
+    <table class="comparison">
+      <thead><tr><th>#</th><th>위치</th><th>할 일</th><th>힌트 키워드</th></tr></thead>
+      <tbody>
+        <tr><td><strong>TODO 1</strong></td><td>RAMDriver_L1.burst_write()</td><td>for 루프로 연속 쓰기 트랜잭션 드라이브</td><td>for, new RAMTransaction, drive()</td></tr>
+        <tr><td><strong>TODO 2</strong></td><td>RAMDriver_L1.burst_read()</td><td>for 루프로 연속 읽기, data_arr에 rdata 저장</td><td>for, we=0, vif.rdata</td></tr>
+        <tr><td><strong>TODO 3</strong></td><td>RAMScoreboard_L1.burst_check()</td><td>read_data[i] vs mem_model[addr+i] 비교</td><td>for, ===, err_cnt, pass_cnt</td></tr>
+        <tr><td><strong>TODO 4</strong></td><td>RAMBurstTestcase_L1.run()</td><td>burst_write → mem_model 갱신 → burst_read → burst_check 순서</td><td>new[blen], $urandom_range, sb_l1</td></tr>
+        <tr><td><strong>TODO 5</strong></td><td>tb_level1.initial</td><td>fork/mon.run + tc.execute() + sb.report()</td><td>fork/join_none, execute()</td></tr>
+      </tbody>
+    </table>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename">chapter03_level1_frame.sv — TODO 1 예시 (burst_write)</span>
+        <span class="code-compat">Questa / VCS</span>
+      </div>
+      <pre><span class="sv-keyword">task</span> burst_write(
+  <span class="sv-keyword">input int</span>          burst_len,
+  <span class="sv-keyword">input logic</span> [7:0]  start_addr,
+  <span class="sv-keyword">input logic</span> [7:0]  data_arr[]
+);
+  <span class="sv-todo">// [TODO 1] for 루프로 burst_len회 드라이브</span>
+  <span class="sv-comment">// 힌트: for (int i = 0; i &lt; burst_len; i++) begin</span>
+  <span class="sv-comment">//         automatic RAMTransaction tr = new(start_addr + i, data_arr[i], 1'b1);</span>
+  <span class="sv-comment">//         drive(tr);</span>
+  <span class="sv-comment">//         @(posedge vif.clk);</span>
+  <span class="sv-comment">//       end</span>
+<span class="sv-keyword">endtask</span></pre>
+    </div>
+
+    <aside class="tip">
+      <div class="aside-title">💡 팁 — burst_read에서 rdata를 읽는 타이밍</div>
+      <p>
+        읽기 트랜잭션 드라이브 후 <code>@(posedge clk)</code>를 기다린 다음 <code>vif.rdata</code>를 읽어야 합니다.
+        RAM DUT는 클럭 엣지에서 <code>rdata</code>를 업데이트하므로, 클럭 이전에 읽으면 이전 값이 나옵니다.
+        <code>data_arr[i] = vif.rdata</code>는 <code>@(posedge clk)</code> <em>직후</em>에 위치시키세요.
+      </p>
+    </aside>
+
+    <aside class="instructor">
+      <div class="aside-title">📌 강사팁 — 레벨 1 진행 방식</div>
+      <p>개인 실습 0.75h. 완료 기준: <code>tb_level1</code> 시뮬레이션에서 <code>PASS</code> 출력.</p>
+      <p>10분 경과 후 TODO 2~3에서 막히는 학생이 많으면 burst_write 완성 코드를 화면에 공개하세요. "TODO 1 정답 공개" 후 2, 3은 스스로 완성하도록 유도합니다.</p>
+    </aside>
+
+    <aside class="self-check">
+      <div class="aside-title">🔍 레벨 1 자체점검</div>
+      <ol>
+        <li><code>burst_write(8, 8'h10, data_arr)</code>를 호출했을 때 드라이브되는 주소 범위는 <code>0x__</code> ~ <code>0x__</code>인가요?</li>
+        <li><code>burst_check()</code>에서 <code>===</code>(삼중 등호)을 사용하는 이유는 무엇인가요?</li>
+      </ol>
+      <div class="answer-toggle">▶ 힌트: 0x10~0x17 / x/z 비교 처리</div>
+    </aside>
+
+    <div class="level-complete">레벨 1 완료! PASS 출력을 확인했나요? → 레벨 2로 고!</div>
+
+    <div class="next-section-banner">
+      <div class="banner-title">레벨 2 브릿지 질문 (5분)</div>
+      <div class="banner-content">옆 사람과 이야기해 보세요: "지금 만든 burst 검증을 더 현실적으로 만들려면 어떤 시나리오가 필요할까요?"</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3-1-2절: 레벨 2 — 고급 검증
+       ============================================================ -->
+  <section class="section" id="section-3-1-2">
+    <div class="level-badge l2">레벨 2 (1h) · 2인 조 실습 · 스캐폴딩 50%</div>
+
+    <aside class="tip">
+      <div class="aside-title">💡 L1에서 L2로 — 점진적 자율성 증가</div>
+      <p>
+        L1에서 기본 구조를 <strong>이해</strong>하고 완성했습니다. L2는 그 구조를 <strong>새로운 상황에 적용</strong>하는 단계입니다.
+        걱정하지 않아도 됩니다 — L1에서 작성한 코드가 밑바탕이 됩니다.
+        스캐폴딩이 90%에서 50%로 줄었지만, 핵심 시그니처와 3단계 힌트가 함께합니다.
+      </p>
+    </aside>
+
+    <h2 class="section-title"><span class="section-num">3-1-2</span>레벨 2: 고급 검증 시나리오 — 직접 선택, 직접 설계</h2>
+
+    <div class="learning-objectives">
+      <div class="lo-title">학습 목표 (Bloom: Analyze)</div>
+      <ul>
+        <li><strong>선택한다(Select)</strong> — 3개 시나리오 중 하나를 선택하고 설계 의도를 설명할 수 있다.</li>
+        <li><strong>구현한다(Implement)</strong> — 제공된 시그니처 기반으로 시나리오를 구현하고 Scoreboard로 검증할 수 있다.</li>
+        <li><strong>분석한다(Analyze)</strong> — 구현 결과에서 FAIL이 발생한 원인을 Scoreboard 로그로 추적할 수 있다.</li>
+      </ul>
+    </div>
+
+    <h3>시나리오 선택 (2인 조 토론 후 선택)</h3>
+
+    <div class="choice-grid">
+      <div class="choice-card a">
+        <h4>A. 동시 Read/Write</h4>
+        <p style="font-size:13px; color:#555; margin:0;">fork로 두 주소 그룹에 병렬 접근. 타이밍 충돌이 없음을 Scoreboard로 증명.</p>
+        <p style="font-size:12px; margin-top:8px; color:#1976d2;">난이도: ★★☆</p>
+        <p style="font-size:12px; margin-top:6px; padding:6px 8px; background:#fff3e0; border-left:3px solid #e65100; border-radius:0 4px 4px 0; color:#bf360c;">
+          <strong>⚠️ 경합 조건 주의:</strong> read와 write가 동시에 발생하면 fork signal 간 timing 차이로 Scoreboard에서 transaction order 불일치 오류가 발생할 수 있습니다. 이는 설계 결함이며 — 이를 발견하고 해결하는 것이 이 시나리오의 목표입니다.
+        </p>
+      </div>
+      <div class="choice-card b">
+        <h4>B. 메모리 보호</h4>
+        <p style="font-size:13px; color:#555; margin:0;">0xF0~0xFF 영역 쓰기 금지. ProtectedRAMDriver가 차단 후 일반 영역은 정상 동작.</p>
+        <p style="font-size:12px; margin-top:8px; color:#43a047;">난이도: ★☆☆</p>
+      </div>
+      <div class="choice-card c">
+        <h4>C. 에러 주입</h4>
+        <p style="font-size:13px; color:#555; margin:0;">FaultyDriver가 20% 확률로 데이터 반전. Scoreboard가 오류를 감지하고 리포트.</p>
+        <p style="font-size:12px; margin-top:8px; color:#e65100;">난이도: ★★☆</p>
+      </div>
+    </div>
+
+    <p>
+      <code>chapter03_level2_frame.sv</code>에 세 시나리오의 클래스 시그니처가 모두 있습니다.
+      선택한 시나리오의 <code>run()</code> 메서드를 구현하고, <code>tb_level2</code>에서 해당 주석을 해제하여 실행하세요.
+    </p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename">chapter03_level2_frame.sv — 시나리오 B 핵심 시그니처</span>
+        <span class="code-compat">Questa / VCS</span>
+      </div>
+      <pre><span class="sv-comment">// MemProtectPolicy: is_write_allowed() 구현이 핵심</span>
+<span class="sv-keyword">class</span> <span class="sv-type">MemProtectPolicy</span>;
+  <span class="sv-type">logic</span> [7:0] protected_start = 8'hF0;
+  <span class="sv-type">logic</span> [7:0] protected_end   = 8'hFF;
+
+  <span class="sv-keyword">function bit</span> is_write_allowed(<span class="sv-type">logic</span> [7:0] addr);
+    <span class="sv-todo">// [구현] 보호 범위 내 주소면 0, 아니면 1 반환</span>
+  <span class="sv-keyword">endfunction</span>
+<span class="sv-keyword">endclass</span>
+
+<span class="sv-comment">// ProtectedRAMDriver: drive() 오버라이드로 보호 로직 삽입</span>
+<span class="sv-keyword">class</span> <span class="sv-type">ProtectedRAMDriver</span> <span class="sv-keyword">extends</span> <span class="sv-type">RAMDriver</span>;
+  <span class="sv-keyword">virtual task</span> drive(<span class="sv-type">BaseTransaction</span> tr);
+    <span class="sv-comment">// policy.is_write_allowed() 확인 후 super.drive(tr) 호출</span>
+    <span class="sv-todo">// [구현] 보호 영역이면 차단, 아니면 super.drive(tr)</span>
+  <span class="sv-keyword">endtask</span>
+<span class="sv-keyword">endclass</span></pre>
+    </div>
+
+    <h3>실무 표준 기법 — 3단계 힌트</h3>
+
+    <p style="font-size:14px; color:#555; margin-bottom:16px;">
+      아래 3가지는 검증팀이 매일 사용하는 실무 기법입니다. 선택해서 적용하세요.
+      혼자 고민하는 것보다 <strong>팀 기법을 배우는 것이 전문가의 길</strong>입니다.
+    </p>
+
+    <div class="hint-block">
+      <div class="hint-header">▶ [HINT 1] 기본 구조만 (시나리오 A — 동시 Read/Write)</div>
+      <div class="hint-body">
+        <p>두 개의 <code>fork</code> 스레드를 만드세요:</p>
+        <ul style="margin-left:18px; line-height:2;">
+          <li>스레드 1: 주소 0x00~0x0F에 쓰기 4회</li>
+          <li>스레드 2: 주소 0x10~0x1F에 읽기 4회 (다른 주소 범위!)</li>
+        </ul>
+        <code style="font-size:13px;">fork begin ...쓰기... end begin ...읽기... end join</code>
+      </div>
+    </div>
+
+    <div class="hint-block">
+      <div class="hint-header">▶ [HINT 2] 타이밍 명시 (시나리오 A)</div>
+      <div class="hint-body">
+        <p>두 스레드가 같은 주소에 동시 접근하면 충돌이 발생합니다. 주소 범위를 겹치지 않게 분리하거나, 한 스레드에 <code>@(posedge clk)</code> 오프셋을 주세요.</p>
+        <code style="font-size:13px; display:block; margin-top:8px;">begin @(posedge clk); // 1클럭 오프셋 후 읽기 시작 end</code>
+      </div>
+    </div>
+
+    <div class="hint-block">
+      <div class="hint-header">▶ [HINT 3] 거의 완성 코드 (시나리오 B — 메모리 보호)</div>
+      <div class="hint-body">
+        <div class="code-block" style="margin:8px 0;">
+          <div class="code-header"><span class="code-filename">힌트 코드</span></div>
+          <pre style="font-size:12.5px;"><span class="sv-comment">// is_write_allowed() 완성</span>
+<span class="sv-keyword">function bit</span> is_write_allowed(<span class="sv-type">logic</span> [7:0] addr);
+  <span class="sv-keyword">return</span> !(addr >= protected_start && addr <= protected_end);
+<span class="sv-keyword">endfunction</span>
+
+<span class="sv-comment">// ProtectedRAMDriver.drive() 완성</span>
+<span class="sv-keyword">virtual task</span> drive(<span class="sv-type">BaseTransaction</span> tr);
+  <span class="sv-type">RAMTransaction</span> ram_tr;
+  <span class="sv-keyword">if</span> (!<span class="sv-system">$cast</span>(ram_tr, tr)) <span class="sv-system">$fatal</span>(1, <span class="sv-string">"캐스팅 실패"</span>);
+  <span class="sv-keyword">if</span> (ram_tr.we && !policy.is_write_allowed(ram_tr.addr)) <span class="sv-keyword">begin</span>
+    <span class="sv-system">$display</span>(<span class="sv-string">"[보호] 차단: addr=%0h"</span>, ram_tr.addr);
+    <span class="sv-keyword">return</span>;   <span class="sv-comment">// 빈칸 5줄 중 핵심 2줄</span>
+  <span class="sv-keyword">end</span>
+  <span class="sv-keyword">super</span>.drive(tr);
+<span class="sv-keyword">endtask</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <aside class="instructor">
+      <div class="aside-title">📌 강사팁 — 레벨 2 진행 방식</div>
+      <p>2인 조로 진행. 한 명이 구현, 다른 한 명이 코드 리뷰. 30분 후 역할 교체. 시나리오 A를 선택한 조가 많으면 fork/join의 결과를 함께 분석하는 세션을 갖습니다.</p>
+      <p style="margin-top:8px;">HINT 3까지 펼쳐도 막히는 조는 시나리오 B(난이도 낮음)로 변경을 허용하세요.</p>
+    </aside>
+
+    <aside class="self-check">
+      <div class="aside-title">🔍 레벨 2 자체점검</div>
+      <ol>
+        <li>구현한 시나리오의 이름과 핵심 클래스를 말할 수 있나요?</li>
+        <li>Scoreboard 리포트에서 err_cnt가 예상과 다르다면 어디서 디버깅을 시작할까요?</li>
+        <li>선택하지 않은 시나리오 중 하나를 골라, 클래스 구조를 30초 안에 설명할 수 있나요?</li>
+      </ol>
+      <div class="answer-toggle">▶ 힌트: $display 로그 / Monitor captured_q 확인 / 클래스 계층</div>
+    </aside>
+
+    <div class="level-complete">레벨 2 완료! 옆 사람의 구현을 2분간 리뷰해 주세요.</div>
+  </section>
+
+  <!-- ============================================================
+       3-1-3절: 레벨 3 — 커버리지
+       ============================================================ -->
+  <section class="section" id="section-3-1-3">
+    <div class="level-badge l3">레벨 3 (0.75h) · 팀 단위 · 스캐폴딩 20%</div>
+    <h2 class="section-title"><span class="section-num">3-1-3</span>레벨 3: 커버리지 분석 — 코딩보다 읽기</h2>
+
+    <div class="learning-objectives">
+      <div class="lo-title">학습 목표 (Bloom: Evaluate)</div>
+      <ul>
+        <li><strong>평가한다(Evaluate)</strong> — 제공된 커버리지 리포트에서 미달 항목을 판별하고 개선 우선순위를 평가할 수 있다.</li>
+        <li><strong>분석한다(Analyze)</strong> — burst=45%인 원인을 코드 흐름으로 설명할 수 있다.</li>
+        <li><strong>개선한다(Improve)</strong> — 2~3개 테스트를 추가하여 커버리지 72% → 90% 이상으로 높일 수 있다.</li>
+      </ul>
+    </div>
+
+    <aside class="instructor">
+      <div class="aside-title">📌 강사팁 — 레벨 3 부담 경감</div>
+      <p>Day 3 오후입니다. 코딩 피로가 최고조입니다. 이 레벨은 <strong>코드 작성 최소화</strong>가 목표입니다. 커버그룹은 이미 제공되어 있습니다. 학생은 결과를 읽고 분석하는 데 집중하게 하세요.</p>
+      <p style="margin-top:8px;">팀(3~4인)으로 진행하고 발표 경기 형식으로 마무리하면 에너지가 올라갑니다: "가장 높은 커버리지를 달성한 팀 우승!"</p>
+    </aside>
+
+    <h3>커버리지 구조 이해 (읽기 전용)</h3>
+
+    <p>
+      의료 검진을 떠올려 보세요. 혈당, 콜레스테롤, 혈압 등 <strong>모든 항목을 점검</strong>해야 환자의 건강 상태를 정량화할 수 있습니다.
+      RAM 검증도 마찬가지입니다 — <code>covergroup</code>은 "어떤 시나리오를 얼마나 점검했는가"를 숫자로 보여주는 <strong>검진 항목표</strong>입니다.
+    </p>
+    <p>
+      Day 1-2를 돌아보면: Transaction(택배)을 만들고, Driver(배송)로 전달하고, Monitor(검사관)로 확인했습니다.
+      이제 <strong>covergroup(검진항목)으로 검증 완성도를 정량화</strong>하는 마지막 단계입니다.
+    </p>
+
+    <p>
+      <code>chapter03_level3_coverage.sv</code>에는 <code>RAMCoverGroup</code>이 이미 완성되어 있습니다.
+      코드를 수정할 필요 없이, 시뮬레이션 후 아래와 같은 리포트가 출력됩니다.
+    </p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename">기본 테스트 실행 후 예상 커버리지 출력</span>
+        <span class="code-compat">시뮬레이터 출력</span>
+      </div>
+      <pre><span class="sv-system">================================================</span>
+[Coverage] 기능 커버리지: <span class="sv-number">72.0</span>%
+  cp_addr  : <span class="sv-number">100.0</span>%    <span class="sv-comment">// 모든 주소 범위 커버됨</span>
+  cp_data  : <span class="sv-number">60.0</span>%     <span class="sv-comment">// 0x55, 0xAA 패턴 미달</span>
+  cp_we    : <span class="sv-number">100.0</span>%    <span class="sv-comment">// 읽기/쓰기 모두 커버됨</span>
+  cp_burst : <span class="sv-number">45.0</span>%     <span class="sv-comment">// burst 일부만 커버됨 ← 주요 갭</span>
+  cx_addr_we: <span class="sv-number">75.0</span>%    <span class="sv-comment">// burst 주소×쓰기 조합 부족</span>
+<span class="sv-system">================================================</span></pre>
+    </div>
+
+    <div class="figure">
+      <object data="../../figures/part3/chapter03_fig3.svg" type="image/svg+xml" width="800" height="300">
+        <img src="../../figures/part3/chapter03_fig3.svg" alt="커버리지 갭 시각화"/>
+      </object>
+      <figcaption>그림 3-3. 커버리지 갭 시각화 — burst 구간이 가장 부족합니다. 어떤 테스트를 추가해야 할까요?</figcaption>
+    </div>
+
+    <h3>분석 과제 (팀 토론)</h3>
+
+    <div style="background:#fff8e1; border:2px solid #ffc107; border-radius:8px; padding:18px 22px; margin:20px 0;">
+      <p style="font-weight:700; color:#f57f17; margin-bottom:12px;">분석 질문 3가지 — 팀원과 토론하세요</p>
+      <ol style="margin-left:20px; line-height:2.4; font-size:15px;">
+        <li><strong>Q1.</strong> <code>cp_burst</code>의 <code>short</code>, <code>medium</code>, <code>long_b</code> bins가 0%인 이유는 무엇인가요? (RAMBasicTestcase의 어떤 특성 때문인가요?)</li>
+        <li><strong>Q2.</strong> 기존 테스트를 수정하지 않고 <code>cp_data</code>의 <code>alt_55</code>, <code>alt_AA</code>를 커버하려면 어떤 코드를 <em>추가</em>하면 되나요?</li>
+        <li><strong>Q3.</strong> 커버리지 목표를 90%로 설정했을 때, 최소 몇 개의 테스트를 추가해야 할까요?</li>
+      </ol>
+    </div>
+
+    <h3>갭 채우기 과제 (2~3개 테스트 추가)</h3>
+
+    <p>
+      <code>chapter03_level3_coverage.sv</code>의 <code>tb_level3</code>에서
+      주석 처리된 두 섹션을 해제하고, 특수 패턴 테스트를 추가하세요.
+      목표: 전체 커버리지 90% 이상.
+    </p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename">tb_level3 갭 채우기 예시 (chapter03_level3_coverage.sv)</span>
+        <span class="code-compat">Questa / VCS</span>
+      </div>
+      <pre><span class="sv-comment">// 갭 1: Burst 테스트 추가 → cp_burst 커버리지 향상</span>
+sb = <span class="sv-keyword">new</span>();
+tc = <span class="sv-keyword">new</span> <span class="sv-type">RAMBurstTestcase</span>(drv, mon, sb, <span class="sv-number">8</span>, <span class="sv-number">5</span>);  <span class="sv-comment">// medium burst</span>
+tc.execute();
+
+<span class="sv-comment">// 갭 2: 특수 데이터 패턴 → cp_data 커버리지 향상</span>
+<span class="sv-keyword">begin
+  automatic</span> <span class="sv-type">RAMTransaction</span> tr;
+  <span class="sv-keyword">foreach</span> ({8'h55, 8'hAA, 8'h00, 8'hFF}[i]) <span class="sv-keyword">begin</span>
+    <span class="sv-todo">// [과제] 각 패턴으로 write + read 후 검증</span>
+  <span class="sv-keyword">end</span>
+<span class="sv-keyword">end</span>
+
+<span class="sv-comment">// 최종 커버리지 확인</span>
+cov.print_coverage();   <span class="sv-comment">// 목표: 90% 이상</span></pre>
+    </div>
+
+    <aside class="faq">
+      <div class="aside-title">❓ FAQ — covergroup.get_coverage()가 동작하지 않으면?</div>
+      <p>
+        <code>get_coverage()</code>는 SystemVerilog IEEE 1800-2012 이상에서 지원합니다.
+        Vivado Simulator는 기능 커버리지를 지원하지 않을 수 있습니다.
+        Questa Sim 또는 VCS를 사용하고, 컴파일 옵션에 <code>+cover</code> 또는 <code>-cm cond+fsm+line+tgl</code>을 추가하세요.
+      </p>
+    </aside>
+
+    <aside class="self-check">
+      <div class="aside-title">🔍 레벨 3 자체점검</div>
+      <ol>
+        <li>커버리지 72% → 90%으로 높이기 위해 실제로 추가한 테스트는 몇 개인가요?</li>
+        <li><code>cx_addr_we</code> cross coverage가 낮은 이유를 한 문장으로 설명할 수 있나요?</li>
+        <li>코드 커버리지 91%에서 나머지 9%가 실행되지 않는 이유를 추측해 보세요.</li>
+      </ol>
+      <div class="answer-toggle">▶ 팀 발표 준비: 분석 결과를 2분 내로 설명할 수 있어야 합니다.</div>
+    </aside>
+
+    <div class="level-complete">레벨 3 완료! 팀 발표 준비 — 커버리지 리포트를 화면에 띄우세요.</div>
+  </section>
+
+  <!-- ============================================================
+       3-2절: 설계 패턴 & 베스트 프랙티스
+       ============================================================ -->
+  <section class="section" id="section-3-2">
+    <div class="level-badge l32">3-2 (1h) · 전체 합의 · 스캐폴딩 10%</div>
+    <h2 class="section-title"><span class="section-num">3-2</span>OOP 설계 패턴 &amp; 베스트 프랙티스</h2>
+
+    <div class="learning-objectives">
+      <div class="lo-title">학습 목표 (Bloom: Apply → Create)</div>
+      <ul>
+        <li><strong>인식한다(Recognize)</strong> — 자신이 작성한 코드에서 Factory, Observer, Strategy 패턴을 찾을 수 있다.</li>
+        <li><strong>적용한다(Apply)</strong> — 베스트 프랙티스 3가지를 자신의 코드에 대입하여 설명할 수 있다.</li>
+        <li><strong>리팩토링한다(Create)</strong> — 기존 코드를 Factory/Observer 패턴으로 재구성하여 확장 가능한 구조를 설계할 수 있다.</li>
+        <li><strong>연결한다(Connect)</strong> — 오늘 만든 구조가 UVM의 어떤 컴포넌트에 대응하는지 설명할 수 있다.</li>
+      </ul>
+    </div>
+
+    <h3>3-2-1. "여러분은 이미 이 패턴을 쓰고 있었습니다"</h3>
+
+    <p>
+      설계 패턴(Design Pattern)이란 <strong>반복되는 설계 문제에 대한 검증된 해법</strong>에 이름을 붙인 것입니다.
+      오늘 여러분이 Level 1~3에서 구현한 코드에는 이미 3가지 패턴이 들어 있습니다.
+      지금부터는 코드를 새로 쓰는 것이 아니라 <span class="highlight">여러분의 코드에 패턴 이름을 붙이는 활동</span>입니다.
+    </p>
+
+    <aside class="instructor">
+      <div class="aside-title">📌 강사팁 — 전체 합의 방식 진행</div>
+      <p>수강생에게 질문을 던지고 직접 답하게 하세요:</p>
+      <ul style="margin-left:18px; line-height:2.2;">
+        <li>"TestcaseFactory::create() 코드를 보세요. 어떤 패턴인지 짐작이 가나요?"</li>
+        <li>"BaseTestcase tc; tc = new RAMBurstTestcase(...); — 이게 어떤 패턴인지 아는 분 있나요?"</li>
+      </ul>
+      <p>학생이 패턴 이름을 먼저 맞히면 "맞습니다, Factory Pattern입니다!"로 확인. 틀려도 틀리지 않았다고 격려합니다.</p>
+    </aside>
+
+    <div class="pattern-card">
+      <div class="pattern-name">패턴 1: Factory Pattern — Testcase 생성</div>
+      <p style="font-size:14px; color:#333;">
+        <strong>문제</strong>: 새 테스트 추가마다 TB 코드의 if-else 체인이 길어집니다.<br>
+        <strong>해결</strong>: 생성 로직을 <code>TestcaseFactory</code>에 집중 → TB는 이름만 전달.
+      </p>
+      <div class="pattern-map">
+        여러분의 코드: <code>tc = new RAMBasicTestcase(...)</code>
+        &nbsp;&nbsp;→&nbsp;&nbsp;
+        Factory 패턴: <code>tc = TestcaseFactory::create("basic", ...)</code>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename">chapter03_pattern_examples.sv — TestcaseFactory</span>
+        <span class="code-compat">Questa / VCS</span>
+      </div>
+      <pre><span class="sv-keyword">class</span> <span class="sv-type">TestcaseFactory</span>;
+  <span class="sv-keyword">static function</span> <span class="sv-type">BaseTestcase</span> create(
+    <span class="sv-type">string</span> test_name, <span class="sv-type">RAMDriver</span> drv,
+    <span class="sv-type">RAMMonitor</span> mon,  <span class="sv-type">RAMScoreboard</span> sb
+  );
+    <span class="sv-keyword">case</span> (test_name)
+      <span class="sv-string">"basic"</span>: <span class="sv-keyword">return new</span> <span class="sv-type">RAMBasicTestcase</span>(drv, mon, sb, 10);
+      <span class="sv-string">"burst"</span>: <span class="sv-keyword">return new</span> <span class="sv-type">RAMBurstTestcase</span>(drv, mon, sb, 8, 5);
+      <span class="sv-keyword">default</span>: <span class="sv-keyword">return null</span>;
+    <span class="sv-keyword">endcase</span>
+  <span class="sv-keyword">endfunction</span>
+<span class="sv-keyword">endclass</span>
+<span class="sv-comment">// 사용: tc = TestcaseFactory::create("burst", drv, mon, sb);</span>
+<span class="sv-comment">// 새 테스트 추가 시: case에 한 줄만 추가!</span></pre>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-name">패턴 2: Observer Pattern — Monitor → Scoreboard 알림</div>
+      <p style="font-size:14px; color:#333;">
+        <strong>문제</strong>: Scoreboard가 Monitor를 직접 폴링하면 강하게 결합됩니다.<br>
+        <strong>해결</strong>: Monitor가 트랜잭션을 <code>observed_q</code>에 푸시, Scoreboard가 구독.
+      </p>
+      <div class="pattern-map">
+        여러분의 코드: <code>observed_q.push_back(tr)</code> (Monitor) + <code>observed_q.pop_back()</code> (Scoreboard)<br>
+        &nbsp;&nbsp;→&nbsp;&nbsp; 이미 Observer Pattern입니다!
+      </div>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-name">패턴 3: Strategy Pattern — 검증 전략 교체</div>
+      <p style="font-size:14px; color:#333;">
+        <strong>문제</strong>: 테스트 종류마다 TB 코드 전체를 바꿔야 합니다.<br>
+        <strong>해결</strong>: <code>BaseTestcase</code> 핸들로 전략을 런타임에 교체.
+      </p>
+      <div class="pattern-map">
+        여러분의 코드: <code>BaseTestcase tc; tc = new RAMBurstTestcase(...); tc.execute()</code><br>
+        &nbsp;&nbsp;→&nbsp;&nbsp; 이미 Strategy Pattern + 다형성입니다!
+      </div>
+    </div>
+
+    <h3>3-2-2. 베스트 프랙티스 3가지</h3>
+
+    <table class="comparison">
+      <thead><tr><th>원칙</th><th>여러분 코드에서</th><th>지키지 않으면</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>BP-1</strong><br>단일 책임</td>
+          <td>RAMDriver는 드라이브만, Scoreboard는 검증만</td>
+          <td>Driver가 검증까지 하면 재사용·테스트 불가</td>
+        </tr>
+        <tr>
+          <td><strong>BP-2</strong><br>추상 타입으로 소통</td>
+          <td><code>drive(BaseTransaction tr)</code><br>구체 타입 아닌 Base 파라미터</td>
+          <td>RAMTransaction 전용 → 다른 Transaction 추가 불가</td>
+        </tr>
+        <tr>
+          <td><strong>BP-3</strong><br>$cast 실패 처리</td>
+          <td><code>if (!$cast(...)) $fatal(1, ...)</code></td>
+          <td>조용한 실패 → null 핸들 접근 → 원인 불명 크래시</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>3-2-3. 3일 성장 요약 — 코드가 이렇게 달라졌습니다</h3>
+
+    <div class="figure">
+      <object data="../../figures/part3/chapter03_fig2.svg" type="image/svg+xml" width="800" height="320">
+        <img src="../../figures/part3/chapter03_fig2.svg" alt="3일 코드 진화"/>
+      </object>
+      <figcaption>그림 3-2. 3일간의 코드 진화 — 라인 수와 검증 복잡도가 함께 성장했습니다.</figcaption>
+    </div>
+
+    <table class="comparison">
+      <thead><tr><th></th><th>Day 1 (절차형)</th><th>Day 2 (OOP)</th><th>Day 3 (패턴)</th></tr></thead>
+      <tbody>
+        <tr><td>코드 구조</td><td class="bad">initial 블록 하나</td><td>5개 클래스</td><td class="good">환경 클래스 + 패턴</td></tr>
+        <tr><td>새 테스트 추가</td><td class="bad">전체 복붙</td><td>새 클래스 작성</td><td class="good">Factory에 한 줄</td></tr>
+        <tr><td>버그 위치 파악</td><td class="bad">전체 로그 검색</td><td>Scoreboard 리포트</td><td class="good">커버리지 + 로그</td></tr>
+        <tr><td>재사용성</td><td class="bad">0%</td><td>Base 클래스 공유</td><td class="good">환경 전체 재사용</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3-2-4. 다음 단계 — UVM으로 가는 길</h3>
+
+    <p>
+      오늘 만든 구조가 산업 표준 UVM(Universal Verification Methodology)의 기반과 같습니다.
+      UVM은 새로운 개념이 아닙니다 — <strong>여러분이 만든 패턴에 표준 문법과 라이브러리를 입힌 것</strong>입니다.
+    </p>
+
+    <table class="uvm-table">
+      <thead><tr><th>오늘 만든 것</th><th class="arrow">→</th><th>UVM 대응</th></tr></thead>
+      <tbody>
+        <tr><td>BaseTransaction / RAMTransaction</td><td class="arrow">→</td><td>uvm_sequence_item</td></tr>
+        <tr><td>BaseDriver / RAMDriver</td><td class="arrow">→</td><td>uvm_driver</td></tr>
+        <tr><td>BaseMonitor / RAMMonitor</td><td class="arrow">→</td><td>uvm_monitor</td></tr>
+        <tr><td>BaseScoreboard / RAMScoreboard</td><td class="arrow">→</td><td>uvm_scoreboard</td></tr>
+        <tr><td>BaseTestcase / RAMBurstTestcase</td><td class="arrow">→</td><td>uvm_test / uvm_sequence</td></tr>
+        <tr><td>observed_q[$] (큐)</td><td class="arrow">→</td><td>uvm_analysis_port (TLM)</td></tr>
+        <tr><td>RAMVerificationEnv</td><td class="arrow">→</td><td>uvm_env</td></tr>
+        <tr><td>TestcaseFactory::create()</td><td class="arrow">→</td><td>uvm_factory</td></tr>
+      </tbody>
+    </table>
+
+    <aside class="interview">
+      <div class="aside-title">🎯 면접 질문 — OOP 설계 패턴</div>
+      <p><strong>Q: SystemVerilog 검증 코드에서 Factory Pattern을 사용한 경험이 있나요?</strong></p>
+      <p>A: 네. Testcase를 생성할 때 <code>if-else</code> 대신 <code>TestcaseFactory::create(test_name)</code>를 사용했습니다. 새 테스트 시나리오를 추가할 때 Factory의 <code>case</code>에 한 줄만 추가하면 되므로, 기존 TB 코드를 수정하지 않아도 됩니다. 이 패턴은 UVM의 <code>uvm_factory</code>와 동일한 원리입니다.</p>
+    </aside>
+
+    <aside class="self-check">
+      <div class="aside-title">🔍 종합 자체점검 — 3일 과정 마무리</div>
+      <ol>
+        <li>절차형 testbench에서 OOP로 전환할 때 가장 크게 개선된 점은 무엇인가요?</li>
+        <li>여러분의 Level 2 코드에서 Observer Pattern에 해당하는 부분을 찾아보세요.</li>
+        <li>UVM 학습을 시작할 때 <code>uvm_driver</code>를 이해하려면 무엇을 먼저 알아야 하나요?</li>
+      </ol>
+      <div class="answer-toggle">▶ 3가지 모두 답할 수 있으면 3일 과정 완료!</div>
+    </aside>
+
+    <div class="level-complete">3일 과정 완료! Day 1부터 지금까지 만든 코드가 여러분의 포트폴리오입니다.</div>
+
+    <div class="next-section-banner">
+      <div class="banner-title">추가 학습 경로</div>
+      <div class="banner-content">UVM Cookbook (Mentor Graphics) → IEEE 1800.2 UVM 표준 → 실제 프로젝트 적용 → SystemVerilog Assertions(SVA) 연계</div>
+    </div>
+
+  </section>
+
+</div>
+</body>
+</html>
